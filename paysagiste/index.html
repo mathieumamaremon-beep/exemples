@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rivière Paysages · Paysagiste à L'Isle-Adam</title>
+<meta name="description" content="Création, aménagement et entretien de jardins à L'Isle-Adam et dans le Val-d'Oise. Devis gratuit, 50 % de crédit d'impôt sur l'entretien.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f3a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rivière Paysages · Paysagiste à L'Isle-Adam">
+<meta property="og:description" content="Exemple de site pour paysagiste, réalisé par Site par Mathieu.">
+<meta property="og:image" content="https://images.pexels.com/photos/8143668/pexels-photo-8143668.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231f3a2e'/%3E%3Cpath d='M32 50V26M32 34c-8 0-12-6-12-14 8 0 12 6 12 14zm0-4c8 0 12-6 12-14-8 0-12 6-12 14z' fill='%23cfe0c3' stroke='%23cfe0c3' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  :root {
+    --cream: #f5f1e8;
+    --cream-2: #ece5d6;
+    --paper: #fbf9f4;
+    --green: #1f3a2e;
+    --green-2: #2c4f3e;
+    --sage: #8fa98a;
+    --sage-light: #dfe8d6;
+    --clay: #b8683c;
+    --ink: #1c231f;
+    --muted: #5f675f;
+    --line: rgba(31,58,46,.14);
+    --radius: 22px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.65 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+  .serif { font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto; font-weight: 400; letter-spacing: -0.02em; }
+  .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--green-2); }
+  .kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--clay); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 28px; border-radius: 99px; font: 600 16px/1 "Inter", sans-serif; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: background .25s, color .25s, transform .25s, border-color .25s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--green { background: var(--green); color: #fff; }
+  .btn--green:hover { background: var(--green-2); }
+  .btn--light { background: var(--paper); color: var(--green); }
+  .btn--line { border-color: rgba(255,255,255,.6); color: #fff; }
+  .btn--line:hover { background: rgba(255,255,255,.12); }
+  .btn--line-dark { border-color: var(--green); color: var(--green); }
+  .btn--line-dark:hover { background: var(--green); color: #fff; }
+
+  /* En-tête */
+  .header { position: sticky; top: 0; z-index: 50; background: rgba(245,241,232,.86); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  .header.is-scrolled { border-color: var(--line); }
+  .header__in { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 20px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--green); white-space: nowrap; }
+  .logo svg { width: 40px; height: 40px; }
+  .logo__name { font: 500 26px/1 "Fraunces", serif; letter-spacing: -0.02em; }
+  .logo__name small { display: block; font: 500 11px/1.2 "Inter", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
+  .nav { display: flex; gap: 32px; }
+  .nav a { text-decoration: none; font-size: 15.5px; font-weight: 500; color: #3c463f; position: relative; }
+  .nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 1.5px; background: var(--clay); transition: right .3s; }
+  .nav a:hover::after { right: 0; }
+  .header__right { display: flex; align-items: center; gap: 12px; }
+  .header .btn { min-height: 46px; padding: 0 22px; font-size: 15px; }
+  .burger { display: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); cursor: pointer; color: var(--green); }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 18px; height: 1.8px; background: currentColor; margin: auto; position: relative; transition: .3s; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+  .burger span::before { top: -6px; } .burger span::after { top: 6px; }
+  .menu-open .burger span { background: transparent; }
+  .menu-open .burger span::before { top: 0; transform: rotate(45deg); }
+  .menu-open .burger span::after { top: 0; transform: rotate(-45deg); }
+
+  /* Héros */
+  .hero { padding: 26px 0 0; }
+  .hero__frame { position: relative; border-radius: 34px; overflow: hidden; min-height: min(80vh, 760px); display: flex; align-items: flex-end; isolation: isolate; }
+  .hero__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: heroIn 2.2s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes heroIn { from { transform: scale(1.08); } to { transform: scale(1); } }
+  .hero__frame::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20,34,27,.05) 20%, rgba(20,34,27,.72) 100%), linear-gradient(90deg, rgba(20,34,27,.5), rgba(20,34,27,0) 60%); }
+  .hero__content { padding: 60px clamp(24px, 5vw, 64px); color: #fff; width: 100%; display: grid; grid-template-columns: 1.4fr .8fr; gap: 40px; align-items: end; }
+  .hero h1 { font-size: clamp(46px, 6.6vw, 92px); line-height: 1.02; margin: 16px 0 22px; }
+  .hero h1 em { font-style: italic; color: #d8e6c8; }
+  .hero .kicker { color: #e8efe0; }
+  .hero p { margin: 0 0 30px; font-size: clamp(17px, 1.6vw, 19px); color: #e9eee6; max-width: 560px; }
+  .hero__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero__card { justify-self: end; background: rgba(251,249,244,.95); color: var(--ink); border-radius: 22px; padding: 24px 24px 22px; max-width: 300px; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
+  .hero__card b { display: block; font: 500 48px/1 "Fraunces", serif; color: var(--green); letter-spacing: -0.03em; }
+  .hero__card p { color: var(--muted); font-size: 15px; margin: 8px 0 14px; }
+  .hero__card a { font-size: 14.5px; font-weight: 600; color: var(--clay); text-decoration: none; }
+
+  .marquee { overflow: hidden; padding: 30px 0; border-bottom: 1px solid var(--line); }
+  .marquee__track { display: flex; gap: 50px; width: max-content; animation: slide 38s linear infinite; }
+  .marquee span { font: italic 400 30px/1 "Fraunces", serif; color: var(--green); white-space: nowrap; display: flex; align-items: center; gap: 50px; }
+  .marquee span::after { content: "✿"; font-style: normal; font-size: 18px; color: var(--clay); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
+
+  section { scroll-margin-top: 84px; }
+  .section { padding: 120px 0; }
+  .head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; }
+  .head h2 { font-size: clamp(38px, 4.8vw, 64px); line-height: 1.05; margin: 16px 0 0; }
+  .head h2 em { font-style: italic; color: var(--clay); }
+  .head p { margin: 0; color: var(--muted); max-width: 480px; justify-self: end; }
+
+  /* Intro */
+  .intro { display: grid; grid-template-columns: .95fr 1.05fr; gap: 80px; align-items: center; }
+  .intro__img { position: relative; }
+  .intro__img img { border-radius: 300px 300px 26px 26px; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  .intro__badge { position: absolute; right: -24px; top: 60px; width: 138px; height: 138px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; text-align: center; font: 500 15px/1.25 "Inter", sans-serif; padding: 18px; box-shadow: 0 20px 40px rgba(31,58,46,.3); }
+  .intro__badge b { display: block; font: 500 40px/1 "Fraunces", serif; }
+  .intro h2 { font-size: clamp(36px, 4.4vw, 58px); line-height: 1.06; margin: 18px 0 24px; }
+  .intro h2 em { font-style: italic; color: var(--clay); }
+  .intro p { color: var(--muted); margin: 0 0 18px; }
+  .checks { list-style: none; padding: 0; margin: 28px 0 34px; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 14px; align-items: flex-start; }
+  .checks li .ic { color: #fff; background: var(--sage); border-radius: 50%; padding: 4px; width: 26px; height: 26px; stroke-width: 2.4; margin-top: 1px; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: var(--paper); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .35s, box-shadow .35s; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 28px 50px rgba(31,58,46,.12); }
+  .card__img { aspect-ratio: 4 / 3; overflow: hidden; }
+  .card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .card:hover .card__img img { transform: scale(1.06); }
+  .card__body { padding: 26px 26px 28px; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { font: 500 27px/1.1 "Fraunces", serif; letter-spacing: -0.02em; margin: 0 0 10px; color: var(--green); }
+  .card p { margin: 0 0 18px; color: var(--muted); font-size: 16px; flex: 1; }
+  .card__tag { align-self: flex-start; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--sage-light); color: var(--green); }
+  .card__tag--clay { background: #f6e2d4; color: #8f4a22; }
+
+  /* Crédit d'impôt */
+  .tax { background: var(--green); color: #fff; border-radius: 34px; padding: clamp(36px, 6vw, 80px); display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; position: relative; overflow: hidden; isolation: isolate; }
+  .tax::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(143,169,138,.35), transparent 65%); z-index: -1; }
+  .tax .kicker { color: #cfe0c3; }
+  .tax h2 { font-size: clamp(36px, 4.4vw, 58px); line-height: 1.05; margin: 16px 0 20px; }
+  .tax h2 em { font-style: italic; color: #d8e6c8; }
+  .tax p { color: #d4ded2; margin: 0 0 14px; }
+  .tax small { color: #a9bba6; font-size: 13.5px; display: block; margin-top: 18px; }
+  .calc { background: var(--paper); color: var(--ink); border-radius: 26px; padding: 34px 30px; }
+  .calc label { font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; gap: 10px; }
+  .calc label output { font: 500 22px/1 "Fraunces", serif; color: var(--green); white-space: nowrap; }
+  .calc input[type=range] { width: 100%; margin: 20px 0 26px; accent-color: var(--green); height: 28px; }
+  .calc__res { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .calc__box { background: var(--cream); border-radius: 16px; padding: 18px 18px 16px; }
+  .calc__box span { font-size: 13.5px; color: var(--muted); display: block; }
+  .calc__box b { font: 500 34px/1.1 "Fraunces", serif; color: var(--green); letter-spacing: -0.02em; }
+  .calc__box--hl { background: var(--sage-light); }
+  .calc__box--hl b { color: #8f4a22; }
+  .calc .btn { width: 100%; margin-top: 18px; text-align: center; line-height: 1.25; padding: 0 18px; }
+
+  /* Réalisations */
+  .works { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 120px; gap: 18px; }
+  .work { position: relative; border-radius: var(--radius); overflow: hidden; margin: 0; }
+  .work img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .work:hover img { transform: scale(1.05); }
+  .work figcaption { position: absolute; left: 16px; right: 16px; bottom: 16px; color: #fff; display: flex; justify-content: space-between; align-items: end; gap: 10px; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
+  .work figcaption b { font: 500 22px/1.1 "Fraunces", serif; display: block; }
+  .work figcaption small { font-size: 13.5px; opacity: .9; }
+  .work::after { content: ""; position: absolute; inset: 50% 0 0 0; background: linear-gradient(0deg, rgba(0,0,0,.55), transparent); pointer-events: none; }
+  .work figcaption { z-index: 1; }
+  .w1 { grid-column: span 7; grid-row: span 4; }
+  .w2 { grid-column: span 5; grid-row: span 2; }
+  .w3 { grid-column: span 5; grid-row: span 2; }
+  .w4 { grid-column: span 4; grid-row: span 3; }
+  .w5 { grid-column: span 4; grid-row: span 3; }
+  .w6 { grid-column: span 4; grid-row: span 3; }
+
+  /* Méthode */
+  .method { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .m-step { padding: 34px 28px 10px 0; position: relative; }
+  .m-step + .m-step { padding-left: 28px; border-left: 1px solid var(--line); }
+  .m-step__n { font: italic 400 58px/1 "Fraunces", serif; color: var(--clay); display: block; margin-bottom: 18px; }
+  .m-step h3 { font: 500 24px/1.15 "Fraunces", serif; color: var(--green); margin: 0 0 10px; letter-spacing: -0.01em; }
+  .m-step p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  /* Avis */
+  .quote { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+  .q { background: var(--paper); border-radius: var(--radius); padding: 32px 30px; border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .q__stars { color: var(--clay); letter-spacing: 3px; font-size: 16px; margin-bottom: 14px; }
+  .q p { font: 400 20px/1.45 "Fraunces", serif; margin: 0 0 24px; color: #2a332d; letter-spacing: -0.01em; flex: 1; }
+  .q footer { font-size: 15px; color: var(--muted); }
+  .q footer b { color: var(--ink); font-weight: 600; display: block; }
+  .fict { text-align: center; font-size: 13px; color: #8a918a; margin-top: 20px; }
+
+  /* Zone + devis */
+  .devis { display: grid; grid-template-columns: .85fr 1.15fr; gap: 60px; align-items: start; }
+  .devis h2 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05; margin: 16px 0 20px; }
+  .devis h2 em { font-style: italic; color: var(--clay); }
+  .devis__lead { color: var(--muted); margin: 0 0 30px; }
+  .zones { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 34px; }
+  .zones span { font-size: 14px; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); }
+  .contact-line { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .contact-line .ic { width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: var(--sage-light); color: var(--green); }
+  .contact-line small { display: block; font-size: 13px; color: var(--muted); }
+  .contact-line b { font-size: 18px; font-weight: 600; }
+  .form { background: var(--paper); border-radius: 28px; padding: clamp(26px, 4vw, 44px); border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(31,58,46,.08); }
+  .form h3 { font: 500 32px/1.1 "Fraunces", serif; color: var(--green); margin: 0 0 6px; letter-spacing: -0.02em; }
+  .form > p { margin: 0 0 26px; color: var(--muted); font-size: 15.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 99px; border: 1.5px solid var(--line); font-size: 15px; cursor: pointer; transition: all .2s; user-select: none; -webkit-user-select: none; }
+  .chip span::before { content: "+"; font-weight: 600; color: var(--sage); }
+  .chip input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
+  .chip input:checked + span::before { content: "✓"; color: #cfe0c3; }
+  .chip input:focus-visible + span { outline: 2px solid var(--clay); outline-offset: 2px; }
+  .label { display: block; font-size: 14px; font-weight: 600; margin: 0 0 10px; color: #39433c; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: grid; gap: 7px; }
+  .field--full { grid-column: 1 / -1; }
+  .field label { font-size: 14px; font-weight: 600; color: #39433c; }
+  .field input, .field select, .field textarea { width: 100%; font: 400 16px/1.4 "Inter", sans-serif; color: var(--ink); background: var(--cream); border: 1.5px solid transparent; border-radius: 14px; padding: 14px 16px; outline: none; transition: border-color .2s, background .2s; -webkit-appearance: none; appearance: none; }
+  .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231f3a2e' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); background: #fff; }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .form .btn { width: 100%; margin-top: 20px; }
+  .form__small { text-align: center; font-size: 13.5px; color: #8a918a; margin-top: 12px; }
+
+  /* Pied de page */
+  .footer { background: var(--green); color: #c9d6c6; padding: 80px 0 30px; margin-top: 40px; }
+  .footer__top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+  .footer .logo { color: #fff; }
+  .footer .logo__name small { color: #a9bba6; }
+  .footer h5 { color: #fff; font: 500 20px/1 "Fraunces", serif; margin: 6px 0 18px; }
+  .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 15.5px; }
+  .footer a { text-decoration: none; }
+  .footer a:hover { color: #fff; }
+  .footer__big { font: italic 400 clamp(48px, 9vw, 130px)/1 "Fraunces", serif; color: rgba(255,255,255,.08); margin: 60px 0 10px; letter-spacing: -0.04em; white-space: nowrap; overflow: hidden; }
+  .footer__bottom { border-top: 1px solid rgba(255,255,255,.14); padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+
+  .mobile-bar { display: none; }
+
+  @media (max-width: 1040px) {
+    .nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - 70px); height: calc(100dvh - 70px); background: var(--cream); flex-direction: column; gap: 22px; padding: 40px 24px; border-top: 1px solid var(--line); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+    .menu-open { overflow: hidden; }
+    .menu-open .nav { opacity: 1; visibility: visible; }
+    .nav a { font: 400 40px/1.1 "Fraunces", serif; color: var(--green); }
+    .burger { display: block; }
+    .header .btn { display: none; }
+    .hero__content, .intro, .tax, .devis, .head { grid-template-columns: 1fr; }
+    .head p { justify-self: start; }
+    .hero__card { justify-self: start; }
+    .services, .quote { grid-template-columns: 1fr 1fr; }
+    .method { grid-template-columns: 1fr 1fr; }
+    .m-step:nth-child(3) { border-left: 0; padding-left: 0; }
+    .intro__img { max-width: 520px; }
+    .footer__top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 380px) {
+    .logo__name small { display: none; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 16px; padding-bottom: 78px; }
+    .header__in { height: 70px; }
+    .logo__name { font-size: 22px; }
+    .logo__name small { letter-spacing: .1em; font-size: 10px; }
+    .logo svg { width: 36px; height: 36px; }
+    .intro__img img { aspect-ratio: 4 / 4.4; }
+    .hero { padding-top: 12px; }
+    .hero .wrap { width: calc(100% - 24px); }
+    .hero__frame { border-radius: 26px; min-height: 640px; }
+    .hero__content { padding: 34px 22px; }
+    .hero__btns .btn { flex: 1 1 100%; }
+    .hero__card { display: none; }
+    .section { padding: 84px 0; }
+    .services, .quote, .method, .fields, .calc__res, .footer__top { grid-template-columns: 1fr; }
+    .m-step, .m-step + .m-step { padding: 26px 0 6px; border-left: 0; border-top: 1px solid var(--line); }
+    .method { border-top: 0; }
+    .intro__badge { right: 8px; top: 20px; width: 112px; height: 112px; font-size: 13px; }
+    .intro__badge b { font-size: 32px; }
+    .works { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: 12px; }
+    .w1 { grid-column: span 2; grid-row: span 2; }
+    .w2, .w3, .w4, .w5 { grid-column: span 1; grid-row: span 1; }
+    .w6 { grid-column: span 2; grid-row: span 1; }
+    .work figcaption b { font-size: 17px; }
+    .work figcaption small { display: none; }
+    .tax { border-radius: 26px; }
+    .marquee span { font-size: 24px; }
+    .mobile-bar { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(245,241,232,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+    .mobile-bar .btn { min-height: 52px; padding: 0 12px; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-leaf" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#1f3a2e"/><path d="M20 31V17m0 6c-5.5 0-8.5-4-8.5-9.5 5.5 0 8.5 4 8.5 9.5zm0-3c5.5 0 8.5-4 8.5-9.5-5.5 0-8.5 4-8.5 9.5z" fill="#cfe0c3" stroke="#cfe0c3" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.2 3.5h3.6l1.8 4.6-2.3 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2.3 4.6 1.8v3.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.2 5.6a2 2 0 0 1 2-2.1z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.4a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="demo-ribbon"><span class="dot"></span>Site de démonstration · entreprise fictive. Réalisé par <a href="https://siteparmathieu.com" target="_blank" rel="noopener">Site par Mathieu</a> · <a href="../">Voir d'autres exemples</a></div>
+
+<header class="header" data-header>
+  <div class="wrap header__in">
+    <a href="#top" class="logo" aria-label="Rivière Paysages, accueil">
+      <svg><use href="#i-leaf"/></svg>
+      <span class="logo__name">Rivière Paysages<small>Création &amp; entretien de jardins</small></span>
+    </a>
+    <nav class="nav" data-menu aria-label="Navigation principale">
+      <a href="#savoir-faire">Savoir-faire</a>
+      <a href="#prestations">Prestations</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#credit-impot">Crédit d'impôt</a>
+      <a href="#devis">Contact</a>
+    </nav>
+    <div class="header__right">
+      <a class="btn btn--green" href="#devis">Devis gratuit</a>
+      <button class="burger" type="button" data-menu-toggle aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__frame">
+        <img src="https://images.pexels.com/photos/8143668/pexels-photo-8143668.jpeg?auto=compress&cs=tinysrgb&w=1900" alt="Maison avec un grand jardin et une pelouse entretenue" width="1900" height="1267" fetchpriority="high">
+        <div class="hero__content">
+          <div>
+            <span class="kicker" data-reveal>Paysagiste à L'Isle-Adam · Val-d'Oise</span>
+            <h1 class="serif" data-reveal style="--d:.08s">Des jardins qui donnent <em>envie de vivre dehors.</em></h1>
+            <p data-reveal style="--d:.16s">Création, aménagement et entretien de jardins pour les particuliers. Un seul interlocuteur, du premier croquis au dernier coup de taille-haie.</p>
+            <div class="hero__btns" data-reveal style="--d:.24s">
+              <a class="btn btn--light" href="#devis">Demander un devis gratuit</a>
+              <a class="btn btn--line" href="#realisations">Voir nos jardins</a>
+            </div>
+          </div>
+          <div class="hero__card" data-reveal style="--d:.3s">
+            <b>−50&nbsp;%</b>
+            <p>sur l'entretien de votre jardin grâce au crédit d'impôt services à la personne.</p>
+            <a href="#credit-impot">Calculer mon économie →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Création de jardins</span><span>Taille de haies</span><span>Terrasses &amp; allées</span><span>Engazonnement</span><span>Élagage</span><span>Entretien à l'année</span>
+      <span>Création de jardins</span><span>Taille de haies</span><span>Terrasses &amp; allées</span><span>Engazonnement</span><span>Élagage</span><span>Entretien à l'année</span>
+    </div>
+  </div>
+
+  <section class="section" id="savoir-faire">
+    <div class="wrap intro">
+      <div class="intro__img" data-reveal>
+        <img src="https://images.pexels.com/photos/24595769/pexels-photo-24595769.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Jardinier taillant une haie" loading="lazy" width="1000" height="1250">
+        <div class="intro__badge"><div><b>18</b>ans de métier</div></div>
+      </div>
+      <div data-reveal style="--d:.1s">
+        <span class="kicker">Notre savoir-faire</span>
+        <h2 class="serif">Un jardin bien pensé, c'est une pièce de plus <em>dans la maison.</em></h2>
+        <p>Depuis 2008, Rivière Paysages imagine et entretient les jardins de L'Isle-Adam, de la vallée de l'Oise et du Vexin. Petit extérieur de ville ou grand terrain arboré, chaque projet commence par une visite et une écoute attentive de vos envies.</p>
+        <p>Nous privilégions des plantes adaptées au climat d'Île-de-France, peu gourmandes en eau, pour un jardin beau toute l'année et simple à entretenir.</p>
+        <ul class="checks">
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>Visite et conseils gratuits</b>, sans engagement</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>Devis détaillé sous 72 h</b>, poste par poste</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>Évacuation des déchets verts</b> incluse</span></li>
+        </ul>
+        <a class="btn btn--line-dark" href="#devis">Planifier une visite <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="prestations" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">Prestations</span><h2 class="serif">De la création <em>à l'entretien.</em></h2></div>
+        <p>Une équipe de jardiniers paysagistes formés, équipés de matériel professionnel et silencieux, pour intervenir chez vous en toute discrétion.</p>
+      </div>
+      <div class="services">
+        <article class="card" data-reveal><div class="card__img"><img src="https://images.pexels.com/photos/34457061/pexels-photo-34457061.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Allée de jardin bordée de massifs" loading="lazy"></div><div class="card__body"><h3>Création de jardin</h3><p>Plan d'aménagement, choix des végétaux, massifs, haies et plantations pour un jardin à votre image.</p><span class="card__tag">Sur devis</span></div></article>
+        <article class="card" data-reveal style="--d:.06s"><div class="card__img"><img src="https://images.pexels.com/photos/4920283/pexels-photo-4920283.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Jardinier entretenant les bordures" loading="lazy"></div><div class="card__body"><h3>Entretien à l'année</h3><p>Tonte, désherbage, ramassage des feuilles, taille : un contrat qui suit les saisons de votre jardin.</p><span class="card__tag card__tag--clay">−50&nbsp;% crédit d'impôt</span></div></article>
+        <article class="card" data-reveal style="--d:.12s"><div class="card__img"><img src="https://images.pexels.com/photos/38936344/pexels-photo-38936344.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Taille d'arbustes au sécateur" loading="lazy"></div><div class="card__body"><h3>Taille de haies</h3><p>Haies, arbustes et arbres fruitiers taillés à la bonne période, déchets verts évacués.</p><span class="card__tag card__tag--clay">−50&nbsp;% crédit d'impôt</span></div></article>
+        <article class="card" data-reveal><div class="card__img"><img src="https://images.pexels.com/photos/35806992/pexels-photo-35806992.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Terrasse en bois entourée de verdure" loading="lazy"></div><div class="card__body"><h3>Terrasses &amp; allées</h3><p>Terrasses en bois ou en pierre, allées, bordures et pas japonais, posés dans les règles de l'art.</p><span class="card__tag">Sur devis</span></div></article>
+        <article class="card" data-reveal style="--d:.06s"><div class="card__img"><img src="https://images.pexels.com/photos/8469933/pexels-photo-8469933.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pelouse fraîchement tondue devant une maison" loading="lazy"></div><div class="card__body"><h3>Gazon &amp; arrosage</h3><p>Engazonnement, gazon en rouleau, arrosage automatique enterré et programmable.</p><span class="card__tag">Sur devis</span></div></article>
+        <article class="card" data-reveal style="--d:.12s"><div class="card__img"><img src="https://images.pexels.com/photos/4183506/pexels-photo-4183506.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Grands arbres dans un jardin" loading="lazy"></div><div class="card__body"><h3>Élagage &amp; abattage</h3><p>Élagage raisonné, abattage délicat et dessouchage, en toute sécurité pour votre maison.</p><span class="card__tag">Sur devis</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="credit-impot" style="padding-top:0">
+    <div class="wrap">
+      <div class="tax" data-reveal>
+        <div>
+          <span class="kicker">Crédit d'impôt</span>
+          <h2 class="serif">L'entretien de votre jardin <em>coûte deux fois moins.</em></h2>
+          <p>Les petits travaux de jardinage chez les particuliers (tonte, taille, désherbage, ramassage des feuilles) ouvrent droit à un crédit d'impôt de 50&nbsp;%.</p>
+          <p>Nous vous remettons chaque année l'attestation fiscale à joindre à votre déclaration. Rien d'autre à faire.</p>
+          <small>Crédit d'impôt de 50&nbsp;% des dépenses, retenues dans la limite de 5&nbsp;000&nbsp;€ par an et par foyer pour le jardinage. Simulation indicative.</small>
+        </div>
+        <div class="calc">
+          <label for="budget">Budget entretien par an <output id="budget-out">1 200 €</output></label>
+          <input id="budget" type="range" min="300" max="5000" step="100" value="1200">
+          <div class="calc__res">
+            <div class="calc__box"><span>Crédit d'impôt</span><b id="credit">600 €</b></div>
+            <div class="calc__box calc__box--hl"><span>Coût réel pour vous</span><b id="reel">600 €</b></div>
+          </div>
+          <a class="btn btn--green" href="#devis">Demander un contrat d'entretien</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="realisations" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">Réalisations</span><h2 class="serif">Quelques jardins <em>dont on est fiers.</em></h2></div>
+        <p>Des projets réalisés pour des particuliers de L'Isle-Adam, Auvers-sur-Oise, Méry-sur-Oise et alentours.</p>
+      </div>
+      <div class="works" data-reveal>
+        <figure class="work w1"><img src="https://images.pexels.com/photos/33584314/pexels-photo-33584314.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Jardin à la française vu du ciel" loading="lazy"><figcaption><span><b>Jardin à la française</b><small>Parterres et topiaires · Parmain</small></span></figcaption></figure>
+        <figure class="work w2"><img src="https://images.pexels.com/photos/36826079/pexels-photo-36826079.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Maison en briques entourée de verdure" loading="lazy"><figcaption><span><b>Massifs &amp; pelouse</b><small>L'Isle-Adam</small></span></figcaption></figure>
+        <figure class="work w3"><img src="https://images.pexels.com/photos/33017851/pexels-photo-33017851.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Terrasse en bois au milieu des arbres" loading="lazy"><figcaption><span><b>Terrasse bois</b><small>Auvers-sur-Oise</small></span></figcaption></figure>
+        <figure class="work w4"><img src="https://images.pexels.com/photos/31960327/pexels-photo-31960327.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Chemin de jardin moderne" loading="lazy"><figcaption><span><b>Allée contemporaine</b><small>Méry-sur-Oise</small></span></figcaption></figure>
+        <figure class="work w5"><img src="https://images.pexels.com/photos/24595772/pexels-photo-24595772.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Taille d'une haie haute" loading="lazy"><figcaption><span><b>Haie de thuyas</b><small>Presles</small></span></figcaption></figure>
+        <figure class="work w6"><img src="https://images.pexels.com/photos/26730651/pexels-photo-26730651.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Lanterne de jardin et verdure" loading="lazy"><figcaption><span><b>Jardin d'ombre</b><small>Nesles-la-Vallée</small></span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">Notre méthode</span><h2 class="serif">Votre projet, <em>étape par étape.</em></h2></div>
+      </div>
+      <div class="method">
+        <div class="m-step" data-reveal><span class="m-step__n">i.</span><h3>Visite &amp; écoute</h3><p>On vient voir votre terrain, on parle de vos envies, de votre budget et de votre temps disponible.</p></div>
+        <div class="m-step" data-reveal style="--d:.06s"><span class="m-step__n">ii.</span><h3>Plan &amp; devis</h3><p>Un croquis d'aménagement et un devis détaillé, poste par poste, sous 72&nbsp;heures.</p></div>
+        <div class="m-step" data-reveal style="--d:.12s"><span class="m-step__n">iii.</span><h3>Réalisation</h3><p>Une équipe dédiée, un chantier propre et des délais tenus, en accord avec la saison.</p></div>
+        <div class="m-step" data-reveal style="--d:.18s"><span class="m-step__n">iv.</span><h3>Entretien</h3><p>Un contrat à l'année pour que votre jardin reste beau, avec 50&nbsp;% de crédit d'impôt.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">Avis clients</span><h2 class="serif">Ils nous ont confié <em>leur jardin.</em></h2></div>
+        <p><b style="font:500 40px/1 Fraunces,serif;color:#1f3a2e">4,9/5</b>&nbsp;&nbsp;sur 74 avis Google</p>
+      </div>
+      <div class="quote">
+        <blockquote class="q" data-reveal style="margin:0"><div class="q__stars">★★★★★</div><p>« Notre jardin était une friche. En trois semaines, l'équipe a créé un vrai lieu de vie, avec une terrasse et des massifs magnifiques. »</p><footer><b>Claire &amp; Antoine R.</b>Création de jardin · L'Isle-Adam</footer></blockquote>
+        <blockquote class="q" data-reveal style="margin:0;--d:.08s"><div class="q__stars">★★★★★</div><p>« Contrat d'entretien depuis trois ans. Ponctuels, soigneux, et l'attestation fiscale arrive toute seule en janvier. Parfait. »</p><footer><b>Michel D.</b>Entretien annuel · Parmain</footer></blockquote>
+        <blockquote class="q" data-reveal style="margin:0;--d:.16s"><div class="q__stars">★★★★★</div><p>« De très bons conseils sur les plantes à choisir. Le devis était clair et le chantier laissé impeccable. Je recommande. »</p><footer><b>Nadia B.</b>Haies et massifs · Auvers-sur-Oise</footer></blockquote>
+      </div>
+      <p class="fict">Avis fictifs, rédigés pour ce site de démonstration.</p>
+    </div>
+  </section>
+
+  <section class="section" id="devis" style="padding-top:0">
+    <div class="wrap devis">
+      <div data-reveal>
+        <span class="kicker">Devis gratuit</span>
+        <h2 class="serif">Parlons de <em>votre jardin.</em></h2>
+        <p class="devis__lead">Décrivez-nous votre projet en quelques mots : on vous rappelle sous 24&nbsp;h pour convenir d'une visite gratuite.</p>
+        <span class="label">Nous intervenons à</span>
+        <div class="zones"><span>L'Isle-Adam</span><span>Parmain</span><span>Auvers-sur-Oise</span><span>Méry-sur-Oise</span><span>Beaumont-sur-Oise</span><span>Presles</span><span>Nesles-la-Vallée</span><span>Pontoise</span><span>Montsoult</span><span>+ 20 km autour</span></div>
+        <a class="contact-line" href="tel:+33639982461"><svg class="ic"><use href="#i-phone"/></svg><span><small>Téléphone</small><b>06 39 98 24 61</b></span></a>
+        <a class="contact-line" href="mailto:contact@exemple.fr" data-demo="form"><svg class="ic"><use href="#i-mail"/></svg><span><small>E-mail</small><b>contact@riviere-paysages.fr</b></span></a>
+        <div class="contact-line"><svg class="ic"><use href="#i-pin"/></svg><span><small>Siège</small><b>L'Isle-Adam (95290)</b></span></div>
+      </div>
+      <form class="form" data-reveal data-demo="devis" style="--d:.1s">
+        <h3>Votre demande de devis</h3>
+        <p>Gratuit et sans engagement. Réponse sous 24&nbsp;h.</p>
+        <span class="label">Votre projet concerne…</span>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="projet" value="creation"><span>Création</span></label>
+          <label class="chip"><input type="checkbox" name="projet" value="entretien" checked><span>Entretien</span></label>
+          <label class="chip"><input type="checkbox" name="projet" value="haies"><span>Haies</span></label>
+          <label class="chip"><input type="checkbox" name="projet" value="terrasse"><span>Terrasse</span></label>
+          <label class="chip"><input type="checkbox" name="projet" value="gazon"><span>Gazon</span></label>
+          <label class="chip"><input type="checkbox" name="projet" value="elagage"><span>Élagage</span></label>
+        </div>
+        <div class="fields">
+          <div class="field"><label for="p-nom">Nom</label><input id="p-nom" required placeholder="Votre nom" autocomplete="name"></div>
+          <div class="field"><label for="p-tel">Téléphone</label><input id="p-tel" type="tel" required placeholder="06 00 00 00 00" autocomplete="tel"></div>
+          <div class="field"><label for="p-ville">Commune</label><input id="p-ville" placeholder="Ex. : Parmain"></div>
+          <div class="field"><label for="p-surface">Surface du jardin</label>
+            <select id="p-surface"><option>Moins de 200 m²</option><option selected>200 à 500 m²</option><option>500 à 1 000 m²</option><option>Plus de 1 000 m²</option></select>
+          </div>
+          <div class="field field--full"><label for="p-msg">Votre projet</label><textarea id="p-msg" placeholder="Vos envies, vos contraintes, la période souhaitée…"></textarea></div>
+        </div>
+        <button class="btn btn--green" type="submit">Envoyer ma demande</button>
+        <p class="form__small">Visite et devis gratuits, sans engagement.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a href="#top" class="logo"><svg><use href="#i-leaf"/></svg><span class="logo__name">Rivière Paysages<small>Création &amp; entretien de jardins</small></span></a>
+        <p style="max-width:320px;margin:20px 0 0;font-size:15.5px">Paysagiste à L'Isle-Adam depuis 2008. Création, aménagement et entretien de jardins dans le Val-d'Oise.</p>
+      </div>
+      <div><h5>Prestations</h5><ul><li><a href="#prestations">Création de jardin</a></li><li><a href="#prestations">Entretien</a></li><li><a href="#prestations">Taille de haies</a></li><li><a href="#prestations">Terrasses</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="tel:+33639982461">06 39 98 24 61</a></li><li><a href="#devis">Devis gratuit</a></li><li>Lun – Sam · 8h – 18h</li></ul></div>
+      <div><h5>Suivez-nous</h5><ul><li><a href="#" data-demo="social">Instagram</a></li><li><a href="#" data-demo="social">Facebook</a></li></ul></div>
+    </div>
+    <div class="footer__big">Rivière Paysages</div>
+    <div class="footer__bottom"><span>© <span data-year>2026</span> Rivière Paysages · Entreprise fictive</span><span>Site de démonstration réalisé par <a href="https://siteparmathieu.com" target="_blank" rel="noopener" style="color:#fff;font-weight:600">Site par Mathieu</a> · Photos Pexels</span></div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn--line-dark" href="tel:+33639982461"><svg class="ic"><use href="#i-phone"/></svg>Appeler</a>
+  <a class="btn btn--green" href="#devis">Devis gratuit</a>
+</div>
+
+<script src="../assets/demo.js"></script>
+<script>
+  (function () {
+    var r = document.getElementById('budget');
+    var fmt = function (n) { return n.toLocaleString('fr-FR') + ' €'; };
+    var update = function () {
+      var v = +r.value;
+      var credit = Math.round(Math.min(v, 5000) * 0.5);
+      document.getElementById('budget-out').textContent = fmt(v);
+      document.getElementById('credit').textContent = fmt(credit);
+      document.getElementById('reel').textContent = fmt(v - credit);
+    };
+    r.addEventListener('input', update);
+    update();
+  })();
+</script>
+</body>
+</html>

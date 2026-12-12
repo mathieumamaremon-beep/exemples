@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison Lila · Salon de coiffure à Enghien-les-Bains</title>
+<meta name="description" content="Salon de coiffure à Enghien-les-Bains : coupe, couleur, balayage et soins. Réservez votre rendez-vous en ligne en 30 secondes.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#faf6f1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maison Lila · Salon de coiffure à Enghien-les-Bains">
+<meta property="og:description" content="Exemple de site pour salon de coiffure, réalisé par Site par Mathieu.">
+<meta property="og:image" content="https://images.pexels.com/photos/9146943/pexels-photo-9146943.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231d1916'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-style='italic' font-size='32' text-anchor='middle' fill='%23ecd9cc'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  :root {
+    --ivory: #faf6f1;
+    --sand: #f2e9df;
+    --blush: #ecd9cc;
+    --rose: #c99a86;
+    --gold: #a8865a;
+    --ink: #1d1916;
+    --taupe: #7b6d62;
+    --line: rgba(29,25,22,.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ivory); color: var(--ink); font: 300 17px/1.7 "Jost", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+  .display { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1; }
+  .display em { font-style: italic; color: var(--rose); }
+  .over { display: inline-block; font: 500 12px/1 "Jost", sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+  .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 32px; font: 500 13px/1 "Jost", sans-serif; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--ink); cursor: pointer; transition: background .3s, color .3s; background: transparent; color: var(--ink); border-radius: 0; }
+  .btn--dark { background: var(--ink); color: var(--ivory); }
+  .btn--dark:hover { background: #3a322c; border-color: #3a322c; }
+  .btn--line:hover { background: var(--ink); color: var(--ivory); }
+  .link { font: 500 13px/1 "Jost", sans-serif; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--rose); padding-bottom: 6px; }
+
+  /* En-tête */
+  .header { position: sticky; top: 0; z-index: 50; background: rgba(250,246,241,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  .header.is-scrolled { border-color: var(--line); }
+  .header__in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; gap: 20px; }
+  .nav { display: flex; gap: 34px; }
+  .nav a { text-decoration: none; font: 400 13px/1 "Jost", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #4a413b; }
+  .nav a:hover { color: var(--rose); }
+  .logo { text-align: center; text-decoration: none; line-height: 1; white-space: nowrap; }
+  .logo b { display: block; font: italic 500 34px/1 "Cormorant Garamond", serif; letter-spacing: .01em; }
+  .logo small { display: block; font: 400 10px/1 "Jost", sans-serif; letter-spacing: .42em; text-transform: uppercase; color: var(--taupe); margin-top: 6px; }
+  .header__right { justify-self: end; display: flex; align-items: center; gap: 16px; }
+  .header .btn { min-height: 46px; padding: 0 22px; font-size: 12px; }
+  .burger { display: none; width: 46px; height: 46px; border: 1px solid var(--line); background: transparent; cursor: pointer; color: var(--ink); }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 18px; height: 1.2px; background: currentColor; margin: auto; position: relative; transition: .3s; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+  .burger span::before { top: -6px; } .burger span::after { top: 6px; }
+  .menu-open .burger span { background: transparent; }
+  .menu-open .burger span::before { top: 0; transform: rotate(45deg); }
+  .menu-open .burger span::after { top: 0; transform: rotate(-45deg); }
+
+  /* Héros */
+  .hero { padding: 50px 0 110px; position: relative; overflow: hidden; }
+  .hero__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 70px; align-items: center; }
+  .hero h1 { font-size: clamp(58px, 8.4vw, 124px); margin: 24px 0 28px; }
+  .hero h1 em { display: block; }
+  .hero p { font-size: 19px; color: var(--taupe); max-width: 470px; margin: 0 0 40px; }
+  .hero__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+  .hero__info { display: flex; gap: 40px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); max-width: 520px; }
+  .hero__info b { display: block; font: 400 40px/1 "Cormorant Garamond", serif; }
+  .hero__info span { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--taupe); }
+  .hero__media { position: relative; justify-self: end; width: 100%; max-width: 500px; }
+  .hero__arch { border-radius: 260px 260px 0 0; overflow: hidden; aspect-ratio: 4 / 5.3; background: var(--blush); }
+  .hero__arch img { width: 100%; height: 100%; object-fit: cover; animation: softIn 2s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes softIn { from { transform: scale(1.08); opacity: .6; } to { transform: none; opacity: 1; } }
+  .hero__circle { position: absolute; left: -70px; bottom: 60px; width: 170px; height: 170px; border-radius: 50%; overflow: hidden; border: 8px solid var(--ivory); box-shadow: 0 20px 50px rgba(29,25,22,.18); }
+  .hero__circle img { width: 100%; height: 100%; object-fit: cover; }
+  .hero__seal { position: absolute; right: -24px; top: 40px; width: 128px; height: 128px; animation: spin 24s linear infinite; }
+  .hero__seal text { font: 500 10.5px "Jost", sans-serif; letter-spacing: .32em; text-transform: uppercase; fill: var(--ink); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .hero__seal { animation: none; } }
+  .hero__bg { position: absolute; right: 0; top: 0; width: 38%; height: 82%; background: var(--sand); z-index: -1; }
+
+  section { scroll-margin-top: 90px; }
+  .section { padding: 120px 0; }
+  .center { text-align: center; }
+  .title { font-size: clamp(44px, 5.6vw, 76px); margin: 18px 0 18px; }
+  .sub { color: var(--taupe); max-width: 560px; margin: 0 auto; }
+
+  /* Le salon */
+  .salon { display: grid; grid-template-columns: 1.15fr .85fr; gap: 80px; align-items: center; }
+  .salon__img { position: relative; }
+  .salon__img img { width: 100%; aspect-ratio: 5 / 3.8; object-fit: cover; }
+  .salon__img::after { content: ""; position: absolute; inset: 24px -24px -24px 24px; border: 1px solid var(--gold); z-index: -1; }
+  .salon p { color: var(--taupe); margin: 0 0 20px; }
+  .salon .title { font-size: clamp(40px, 4.6vw, 64px); }
+  .values { display: grid; gap: 18px; margin-top: 34px; }
+  .value { display: flex; gap: 18px; align-items: baseline; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .value i { font: italic 400 26px/1 "Cormorant Garamond", serif; color: var(--rose); min-width: 34px; }
+  .value b { font-weight: 500; display: block; }
+  .value span { color: var(--taupe); font-size: 15.5px; }
+
+  /* Tarifs */
+  .tarifs { background: var(--sand); }
+  .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 46px 0 50px; }
+  .tab { font: 500 12.5px/1 "Jost", sans-serif; letter-spacing: .2em; text-transform: uppercase; padding: 14px 22px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; transition: all .25s; }
+  .tab[aria-selected="true"] { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+  .menu { max-width: 820px; margin: 0 auto; }
+  .menu__panel { display: none; animation: fade .5s ease; }
+  .menu__panel.is-active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .item { display: flex; align-items: baseline; gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .item__name { font: 400 27px/1.15 "Cormorant Garamond", serif; }
+  .item__name small { display: block; font: 300 15px/1.5 "Jost", sans-serif; color: var(--taupe); margin-top: 4px; }
+  .item__dots { flex: 1; border-bottom: 1px dotted rgba(29,25,22,.3); transform: translateY(-6px); min-width: 20px; }
+  .item__price { font: 500 26px/1 "Cormorant Garamond", serif; white-space: nowrap; }
+  .item__price em { font: 300 13px/1 "Jost", sans-serif; font-style: normal; color: var(--taupe); margin-right: 4px; }
+  .menu__note { text-align: center; margin-top: 30px; color: var(--taupe); font-size: 15px; }
+
+  /* Réservation */
+  .booking { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
+  .booking .title { font-size: clamp(42px, 5vw, 68px); }
+  .booking__intro p { color: var(--taupe); margin: 0 0 26px; }
+  .booking__perks { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .booking__perks li { display: flex; gap: 12px; align-items: center; }
+  .booking__perks .ic { color: var(--rose); }
+  .widget { background: #fff; border: 1px solid var(--line); padding: clamp(24px, 4vw, 42px); box-shadow: 0 40px 80px rgba(29,25,22,.08); }
+  .step-title { display: flex; align-items: center; gap: 12px; font: 500 12.5px/1 "Jost", sans-serif; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 16px; }
+  .step-title span { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--ivory); display: grid; place-items: center; font-size: 12px; letter-spacing: 0; }
+  .wstep { margin-bottom: 30px; }
+  .select { width: 100%; font: 400 16px/1.4 "Jost", sans-serif; color: var(--ink); background: var(--ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231d1916' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center; border: 1px solid var(--line); padding: 15px 40px 15px 16px; -webkit-appearance: none; appearance: none; border-radius: 0; outline: none; }
+  .select:focus { border-color: var(--ink); }
+  .days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .day { border: 1px solid var(--line); background: var(--ivory); padding: 12px 4px; text-align: center; cursor: pointer; font: 400 13px/1.3 "Jost", sans-serif; color: var(--ink); transition: all .2s; }
+  .day b { display: block; font: 500 24px/1.1 "Cormorant Garamond", serif; }
+  .day:hover { border-color: var(--ink); }
+  .day[aria-pressed="true"] { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+  .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .slot { border: 1px solid var(--line); background: #fff; padding: 11px 4px; text-align: center; cursor: pointer; font: 400 15px/1 "Jost", sans-serif; color: var(--ink); transition: all .2s; }
+  .slot:hover:not(:disabled) { border-color: var(--ink); }
+  .slot:disabled { color: #c9c0b8; text-decoration: line-through; cursor: not-allowed; background: var(--ivory); }
+  .slot[aria-pressed="true"] { background: var(--rose); color: #fff; border-color: var(--rose); }
+  .summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 24px; }
+  .summary p { margin: 0; color: var(--taupe); font-size: 15.5px; }
+  .summary p b { color: var(--ink); font-weight: 500; }
+  .summary .btn:disabled { opacity: .35; cursor: not-allowed; }
+
+  /* Équipe */
+  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
+  .member img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.85); transition: filter .5s; }
+  .member:hover img { filter: none; }
+  .member h3 { font: 400 32px/1 "Cormorant Garamond", serif; margin: 22px 0 6px; }
+  .member span { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+  .member p { color: var(--taupe); font-size: 15.5px; margin: 10px 0 0; }
+
+  /* Galerie */
+  .insta { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 50px; }
+  .insta a { position: relative; aspect-ratio: 1; overflow: hidden; display: block; }
+  .insta img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+  .insta a:hover img { transform: scale(1.07); }
+  .insta a::after { content: "♡"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; color: #fff; background: rgba(29,25,22,.35); opacity: 0; transition: opacity .3s; }
+  .insta a:hover::after { opacity: 1; }
+
+  /* Avis */
+  .testi { max-width: 860px; margin: 0 auto; text-align: center; }
+  .testi__slide { display: none; }
+  .testi__slide.is-active { display: block; animation: fade .6s ease; }
+  .testi blockquote { margin: 0; font: italic 400 clamp(28px, 3.6vw, 44px)/1.25 "Cormorant Garamond", serif; }
+  .testi cite { display: block; margin-top: 26px; font: 500 12.5px/1 "Jost", sans-serif; font-style: normal; letter-spacing: .22em; text-transform: uppercase; color: var(--taupe); }
+  .dots { display: flex; justify-content: center; gap: 10px; margin-top: 34px; }
+  .dots button { width: 34px; height: 3px; border: 0; background: var(--line); cursor: pointer; padding: 0; }
+  .dots button[aria-current="true"] { background: var(--ink); }
+  .stars { color: var(--gold); letter-spacing: 6px; margin-bottom: 26px; }
+  .fict { text-align: center; color: #a89c92; font-size: 13px; margin-top: 30px; }
+
+  /* Infos */
+  .infos { display: grid; grid-template-columns: 1fr 1fr 1.2fr; border-top: 1px solid var(--line); }
+  .infos > div { padding: 50px 36px 50px 0; }
+  .infos > div + div { padding-left: 36px; border-left: 1px solid var(--line); }
+  .infos h3 { font: 400 34px/1 "Cormorant Garamond", serif; margin: 14px 0 22px; }
+  .infos p { margin: 0 0 8px; color: var(--taupe); }
+  .infos a { text-decoration: none; }
+  .hours div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; color: var(--taupe); border-bottom: 1px dotted var(--line); }
+  .hours div.today { color: var(--ink); font-weight: 500; }
+  .map { height: 100%; min-height: 280px; }
+  .map iframe { width: 100%; height: 100%; min-height: 280px; border: 0; filter: grayscale(1) sepia(.15) contrast(.95); }
+
+  .footer { background: var(--ink); color: #b9ada3; padding: 70px 0 30px; text-align: center; }
+  .footer .logo b { color: var(--ivory); font-size: 46px; }
+  .footer .logo small { color: #9c8f85; }
+  .footer__nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; margin: 36px 0; }
+  .footer__nav a { text-decoration: none; font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; }
+  .footer__nav a:hover { color: #fff; }
+  .footer__bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px; font-size: 13.5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+
+  .mobile-bar { display: none; }
+
+  @media (max-width: 1040px) {
+    .header__in { grid-template-columns: auto 1fr auto; }
+    .logo { text-align: left; }
+    .nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - 74px); height: calc(100dvh - 74px); background: var(--ivory); flex-direction: column; align-items: center; justify-content: center; gap: 26px; border-top: 1px solid var(--line); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+    .menu-open { overflow: hidden; }
+    .menu-open .nav { opacity: 1; visibility: visible; }
+    .nav a { font: italic 400 40px/1 "Cormorant Garamond", serif; letter-spacing: 0; text-transform: none; }
+    .nav { order: 3; }
+    .burger { display: block; }
+    .header .btn { display: none; }
+    .hero__grid, .salon, .booking { grid-template-columns: 1fr; }
+    .hero__media { justify-self: center; max-width: 440px; }
+    .hero__bg { display: none; }
+    .team { grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .infos { grid-template-columns: 1fr 1fr; }
+    .infos > div:last-child { grid-column: 1 / -1; padding: 0 0 40px; border-left: 0; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 16px; padding-bottom: 76px; }
+    .header__in { height: 74px; }
+    .logo b { font-size: 30px; }
+    .hero { padding: 30px 0 80px; }
+    .hero__btns { gap: 20px; }
+    .hero__btns .btn { width: 100%; }
+    .hero__circle { left: -12px; width: 120px; height: 120px; bottom: 30px; }
+    .hero__seal { right: -6px; width: 104px; height: 104px; }
+    .hero__info { gap: 24px; }
+    .hero__info b { font-size: 32px; }
+    .section { padding: 84px 0; }
+    .salon__img::after { inset: 14px -10px -14px 14px; }
+    .item__name { font-size: 23px; }
+    .item__price { font-size: 23px; }
+    .days { grid-template-columns: repeat(3, 1fr); }
+    .slots { grid-template-columns: repeat(4, 1fr); }
+    .summary .btn { width: 100%; }
+    .team { grid-template-columns: 1fr; gap: 40px; }
+    .insta { grid-template-columns: repeat(3, 1fr); }
+    .infos { grid-template-columns: 1fr; }
+    .infos > div, .infos > div + div { padding: 34px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+    .infos > div:last-child { padding: 0; }
+    .mobile-bar { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(250,246,241,.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+    .mobile-bar .btn { min-height: 52px; padding: 0 10px; white-space: nowrap; letter-spacing: .14em; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.2 3.5h3.6l1.8 4.6-2.3 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2.3 4.6 1.8v3.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.2 5.6a2 2 0 0 1 2-2.1z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10.5h8"/></symbol>
+</svg>
+
+<div class="demo-ribbon"><span class="dot"></span>Site de démonstration · entreprise fictive. Réalisé par <a href="https://siteparmathieu.com" target="_blank" rel="noopener">Site par Mathieu</a> · <a href="../">Voir d'autres exemples</a></div>
+
+<header class="header" data-header>
+  <div class="wrap header__in">
+    <nav class="nav" data-menu aria-label="Navigation principale">
+      <a href="#salon">Le salon</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#equipe">Équipe</a>
+      <a href="#infos">Infos</a>
+    </nav>
+    <a href="#top" class="logo" aria-label="Maison Lila, accueil"><b>Maison Lila</b><small>Coiffure &amp; couleur</small></a>
+    <div class="header__right">
+      <a class="btn btn--dark" href="#reserver">Réserver</a>
+      <button class="burger" type="button" data-menu-toggle aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="wrap hero__grid">
+      <div>
+        <span class="over" data-reveal>Salon de coiffure · Enghien-les-Bains</span>
+        <h1 class="display" data-reveal style="--d:.08s">L'art de sublimer <em>vos cheveux.</em></h1>
+        <p data-reveal style="--d:.16s">Coupe, couleur et soins sur mesure dans un salon intimiste, à deux pas du lac. Prenez le temps, on s'occupe de tout.</p>
+        <div class="hero__btns" data-reveal style="--d:.24s">
+          <a class="btn btn--dark" href="#reserver">Réserver en ligne</a>
+          <a class="link" href="#tarifs">Voir les tarifs</a>
+        </div>
+        <div class="hero__info" data-reveal style="--d:.32s">
+          <div><b>4,9</b><span>412 avis</span></div>
+          <div><b>12</b><span>ans de passion</span></div>
+          <div><b>100&nbsp;%</b><span>produits vegan</span></div>
+        </div>
+      </div>
+      <div class="hero__media" data-reveal style="--d:.12s">
+        <div class="hero__arch"><img src="https://images.pexels.com/photos/7755226/pexels-photo-7755226.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Coiffeuse réalisant une coupe" width="1000" height="1325" fetchpriority="high"></div>
+        <div class="hero__circle"><img src="https://images.pexels.com/photos/30807432/pexels-photo-30807432.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Ciseaux de coiffure" loading="lazy"></div>
+        <svg class="hero__seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circle">Réservez en ligne · 24h/24 · </textPath></text><circle cx="60" cy="60" r="5" fill="#c99a86"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="salon" style="padding-top:20px">
+    <div class="wrap salon">
+      <div class="salon__img" data-reveal><img src="https://images.pexels.com/photos/9146943/pexels-photo-9146943.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Intérieur lumineux du salon" loading="lazy"></div>
+      <div data-reveal style="--d:.1s">
+        <span class="over">Le salon</span>
+        <h2 class="display title">Un moment <em>rien qu'à vous.</em></h2>
+        <p>Chez Maison Lila, chaque rendez-vous commence par un vrai diagnostic : votre nature de cheveux, votre style de vie, ce dont vous avez envie. Ensuite seulement, on prend les ciseaux.</p>
+        <div class="values">
+          <div class="value"><i>01</i><div><b>Diagnostic offert</b><span>Avant chaque coupe ou couleur, sans supplément.</span></div></div>
+          <div class="value"><i>02</i><div><b>Colorations végétales</b><span>Des soins respectueux du cuir chevelu et de la planète.</span></div></div>
+          <div class="value"><i>03</i><div><b>Un thé, un café, du calme</b><span>Wi-Fi, magazines et pas de musique trop forte.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tarifs" id="tarifs">
+    <div class="wrap">
+      <div class="center">
+        <span class="over">Prestations &amp; tarifs</span>
+        <h2 class="display title">La carte <em>du salon.</em></h2>
+        <p class="sub">Des prix clairs, affichés à l'avance. Tarifs pour cheveux mi-longs, supplément selon la longueur.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Catégories de prestations">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-femme" id="t-femme">Femme</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-couleur" id="t-couleur">Couleur</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-soins" id="t-soins">Soins</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-homme" id="t-homme">Homme &amp; enfant</button>
+      </div>
+      <div class="menu">
+        <div class="menu__panel is-active" role="tabpanel" id="p-femme" aria-labelledby="t-femme">
+          <div class="item"><div class="item__name">Shampoing, coupe &amp; brushing<small>Diagnostic, soin express et coiffage</small></div><span class="item__dots"></span><span class="item__price">52&nbsp;€</span></div>
+          <div class="item"><div class="item__name">Brushing<small>Lisse, wavy ou volume</small></div><span class="item__dots"></span><span class="item__price">32&nbsp;€</span></div>
+          <div class="item"><div class="item__name">Coupe transformation<small>Changement de style complet, avec conseils</small></div><span class="item__dots"></span><span class="item__price">68&nbsp;€</span></div>
+          <div class="item"><div class="item__name">Chignon &amp; coiffure de soirée<small>Mariage, cérémonie, essai inclus</small></div><span class="item__dots"></span><span class="item__price"><em>dès</em>65&nbsp;€</span></div>
+        </div>
+        <div class="menu__panel" role="tabpanel" id="p-couleur" aria-labelledby="t-couleur">
+          <div class="item"><div class="item__name">Couleur racines<small>Coloration végétale ou classique</small></div><span class="item__dots"></span><span class="item__price">45&nbsp;€</span></div>
+          <div class="item"><div class="item__name">Balayage<small>Effet soleil naturel, réalisé à main levée</small></div><span class="item__dots"></span><span class="item__price"><em>dès</em>85&nbsp;€</span></div>
+          <div class="item"><div class="item__name">Ombré &amp; tie-and-dye<small>Dégradé lumineux des racines aux pointes</small></div><span class="item__dots"></span><span class="item__price"><em>dès</em>95&nbsp;€</span></div>
+          <div class="item"><div class="item__name">Gloss &amp; patine<small>Pour raviver l'éclat et neutraliser les reflets</small></div><span class="item__dots"></span><span class="item__price">30&nbsp;€</span></div>
+        </div>
+        <div class="menu__panel" role="tabpanel" id="p-soins" aria-labelledby="t-soins">
+          <div class="item"><div class="item__name">Soin profond Lila<small>Masque nourrissant et massage crânien</small></div><span class="item__dots"></span><span class="item__price">18&nbsp;€</span></div>
+          <div class="item"><div class="item__name">Rituel kératine<small>Réparation intense des cheveux abîmés</small></div><span class="item__dots"></span><span class="item__price">45&nbsp;€</span></div>
+          <div class="item"><div class="item__name">Lissage brésilien<small>Cheveux lisses et disciplinés jusqu'à 4 mois</small></div><span class="item__dots"></span><span class="item__price"><em>dès</em>150&nbsp;€</span></div>
+        </div>
+        <div class="menu__panel" role="tabpanel" id="p-homme" aria-labelledby="t-homme">
+          <div class="item"><div class="item__name">Coupe homme<small>Shampoing, coupe et coiffage</small></div><span class="item__dots"></span><span class="item__price">28&nbsp;€</span></div>
+          <div class="item"><div class="item__name">Coupe &amp; barbe<small>Taille de barbe à la serviette chaude</small></div><span class="item__dots"></span><span class="item__price">38&nbsp;€</span></div>
+          <div class="item"><div class="item__name">Coupe enfant<small>Jusqu'à 12 ans</small></div><span class="item__dots"></span><span class="item__price">22&nbsp;€</span></div>
+        </div>
+      </div>
+      <p class="menu__note">Cartes cadeaux disponibles au salon · Paiement CB, espèces et sans contact</p>
+    </div>
+  </section>
+
+  <section class="section" id="reserver">
+    <div class="wrap booking">
+      <div class="booking__intro" data-reveal>
+        <span class="over">Réservation</span>
+        <h2 class="display title">Votre rendez-vous <em>en 30 secondes.</em></h2>
+        <p>Choisissez votre prestation, le jour et l'heure qui vous arrangent. Vous recevez une confirmation par SMS, et un rappel la veille.</p>
+        <ul class="booking__perks">
+          <li><svg class="ic"><use href="#i-cal"/></svg>Disponible 24h/24, même salon fermé</li>
+          <li><svg class="ic"><use href="#i-sms"/></svg>Confirmation et rappel par SMS</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Annulation gratuite jusqu'à 24&nbsp;h avant</li>
+        </ul>
+      </div>
+      <div class="widget" data-reveal style="--d:.1s">
+        <div class="wstep">
+          <p class="step-title"><span>1</span>Prestation</p>
+          <select class="select" id="b-service" aria-label="Choisir une prestation">
+            <option value="Shampoing, coupe &amp; brushing · 52 €">Shampoing, coupe &amp; brushing · 1h · 52 €</option>
+            <option value="Brushing · 32 €">Brushing · 45 min · 32 €</option>
+            <option value="Couleur racines · 45 €">Couleur racines · 1h15 · 45 €</option>
+            <option value="Balayage · dès 85 €">Balayage · 2h30 · dès 85 €</option>
+            <option value="Coupe homme · 28 €">Coupe homme · 30 min · 28 €</option>
+            <option value="Coupe enfant · 22 €">Coupe enfant · 30 min · 22 €</option>
+          </select>
+        </div>
+        <div class="wstep">
+          <p class="step-title"><span>2</span>Jour</p>
+          <div class="days" id="b-days"></div>
+        </div>
+        <div class="wstep">
+          <p class="step-title"><span>3</span>Heure</p>
+          <div class="slots" id="b-slots"></div>
+        </div>
+        <div class="summary">
+          <p id="b-summary">Choisissez un créneau.</p>
+          <button class="btn btn--dark" id="b-confirm" type="button" disabled>Confirmer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="equipe" style="padding-top:0">
+    <div class="wrap">
+      <div class="center">
+        <span class="over">L'équipe</span>
+        <h2 class="display title">Des mains <em>de confiance.</em></h2>
+      </div>
+      <div class="team">
+        <article class="member" data-reveal><img src="https://images.pexels.com/photos/5368632/pexels-photo-5368632.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Coiffeuse au travail" loading="lazy"><h3>Lila</h3><span>Fondatrice · Coloriste</span><p>Spécialiste des balayages naturels et des couleurs végétales.</p></article>
+        <article class="member" data-reveal style="--d:.08s"><img src="https://images.pexels.com/photos/8834071/pexels-photo-8834071.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Coiffeuse coupant les cheveux d'une cliente" loading="lazy"><h3>Inès</h3><span>Coiffeuse visagiste</span><p>Coupes courtes, carrés et transformations qui changent tout.</p></article>
+        <article class="member" data-reveal style="--d:.16s"><img src="https://images.pexels.com/photos/3993310/pexels-photo-3993310.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Coiffeuse au travail dans le salon" loading="lazy"><h3>Chloé</h3><span>Coiffeuse · Coupes homme</span><p>Coupes homme, dégradés et taille de barbe à l'ancienne.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap center">
+      <span class="over">Instagram</span>
+      <h2 class="display title" style="font-size:clamp(36px,4vw,54px)">@maisonlila<em>.salon</em></h2>
+      <div class="insta">
+        <a href="#" data-demo="social"><img src="https://images.pexels.com/photos/6487888/pexels-photo-6487888.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Coiffage de cheveux longs" loading="lazy"></a>
+        <a href="#" data-demo="social"><img src="https://images.pexels.com/photos/10318040/pexels-photo-10318040.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Mise en forme au fer" loading="lazy"></a>
+        <a href="#" data-demo="social"><img src="https://images.pexels.com/photos/8834046/pexels-photo-8834046.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Shampoing au bac" loading="lazy"></a>
+        <a href="#" data-demo="social"><img src="https://images.pexels.com/photos/36587243/pexels-photo-36587243.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Coiffeuse et cliente" loading="lazy"></a>
+        <a href="#" data-demo="social"><img src="https://images.pexels.com/photos/18186517/pexels-photo-18186517.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Produits et outils de coiffure" loading="lazy"></a>
+        <a href="#" data-demo="social"><img src="https://images.pexels.com/photos/30807432/pexels-photo-30807432.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Ciseaux de coiffure" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tarifs">
+    <div class="wrap testi" data-reveal>
+      <div class="stars">★★★★★</div>
+      <div class="testi__slide is-active"><blockquote>« Le meilleur balayage de ma vie. Lila a pris le temps de comprendre ce que je voulais, et le résultat est d'un naturel fou. »</blockquote><cite>Camille · Enghien-les-Bains</cite></div>
+      <div class="testi__slide"><blockquote>« Un salon apaisant, une équipe adorable et une coupe qui tient vraiment. Je ne vais plus nulle part ailleurs. »</blockquote><cite>Sarah · Montmorency</cite></div>
+      <div class="testi__slide"><blockquote>« Réservation en ligne en deux clics, rappel par SMS la veille : parfait quand on a un emploi du temps chargé. »</blockquote><cite>Julie · Soisy-sous-Montmorency</cite></div>
+      <div class="dots" role="tablist" aria-label="Avis clientes"><button aria-current="true" aria-label="Avis 1"></button><button aria-label="Avis 2"></button><button aria-label="Avis 3"></button></div>
+      <p class="fict">Avis fictifs, rédigés pour ce site de démonstration.</p>
+    </div>
+  </section>
+
+  <section class="section" id="infos" style="padding-bottom:80px">
+    <div class="wrap">
+      <div class="infos">
+        <div data-reveal>
+          <span class="over">Nous trouver</span>
+          <h3>Maison Lila</h3>
+          <p>Centre-ville d'Enghien-les-Bains<br>95880 Enghien-les-Bains</p>
+          <p style="margin-top:18px"><a href="tel:+33199004519" style="font-weight:500;color:#1d1916">01 99 00 45 19</a></p>
+          <p>Gare d'Enghien à 5 minutes à pied</p>
+        </div>
+        <div data-reveal style="--d:.08s">
+          <span class="over">Horaires</span>
+          <h3>Ouvert 5 jours</h3>
+          <div class="hours" data-hours>
+            <div data-day="1"><span>Lundi</span><span>Fermé</span></div>
+            <div data-day="2"><span>Mardi</span><span>9h30 – 19h</span></div>
+            <div data-day="3"><span>Mercredi</span><span>9h30 – 19h</span></div>
+            <div data-day="4"><span>Jeudi</span><span>9h30 – 20h</span></div>
+            <div data-day="5"><span>Vendredi</span><span>9h30 – 19h</span></div>
+            <div data-day="6"><span>Samedi</span><span>9h – 18h</span></div>
+            <div data-day="0"><span>Dimanche</span><span>Fermé</span></div>
+          </div>
+        </div>
+        <div class="map" data-reveal style="--d:.16s"><iframe title="Carte d'Enghien-les-Bains" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Enghien-les-Bains&z=14&output=embed"></iframe></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a href="#top" class="logo"><b>Maison Lila</b><small>Coiffure &amp; couleur</small></a>
+    <nav class="footer__nav"><a href="#salon">Le salon</a><a href="#tarifs">Tarifs</a><a href="#reserver">Réserver</a><a href="#equipe">Équipe</a><a href="#" data-demo="social">Instagram</a></nav>
+    <div class="footer__bottom"><span>© <span data-year>2026</span> Maison Lila · Entreprise fictive</span><span>Site de démonstration réalisé par <a href="https://siteparmathieu.com" target="_blank" rel="noopener" style="color:#fff;font-weight:500">Site par Mathieu</a> · Photos Pexels</span></div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn--line" href="tel:+33199004519">Appeler</a>
+  <a class="btn btn--dark" href="#reserver">Réserver</a>
+</div>
+
+<script src="../assets/demo.js"></script>
+<script>
+  /* Onglets des tarifs */
+  (function () {
+    var tabs = document.querySelectorAll('.tab');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+        document.querySelectorAll('.menu__panel').forEach(function (p) { p.classList.remove('is-active'); });
+        tab.setAttribute('aria-selected', 'true');
+        document.getElementById(tab.getAttribute('aria-controls')).classList.add('is-active');
+      });
+    });
+  })();
+
+  /* Module de réservation (démo) */
+  (function () {
+    var daysEl = document.getElementById('b-days');
+    var slotsEl = document.getElementById('b-slots');
+    var summary = document.getElementById('b-summary');
+    var confirm = document.getElementById('b-confirm');
+    var service = document.getElementById('b-service');
+    var DOW = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+    var MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+    var chosenDay = null, chosenSlot = null;
+
+    var days = [];
+    var d = new Date(); d.setHours(0, 0, 0, 0);
+    while (days.length < 6) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() !== 0 && d.getDay() !== 1) days.push(new Date(d));
+    }
+    days.forEach(function (day, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'day'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = DOW[day.getDay()] + '<b>' + day.getDate() + '</b>' + MONTHS[day.getMonth()];
+      b.addEventListener('click', function () { pickDay(i, b); });
+      daysEl.appendChild(b);
+    });
+
+    function slotsFor(day) {
+      var close = day.getDay() === 6 ? 17.5 : (day.getDay() === 4 ? 19 : 18);
+      var start = day.getDay() === 6 ? 9 : 9.5;
+      var list = [];
+      for (var h = start; h <= close; h += 0.5) list.push(h);
+      return list;
+    }
+    function fmt(h) { var m = Math.round((h % 1) * 60); return Math.floor(h) + 'h' + (m ? m : '00'); }
+
+    function pickDay(i, btn) {
+      chosenDay = days[i]; chosenSlot = null;
+      daysEl.querySelectorAll('.day').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      slotsEl.innerHTML = '';
+      slotsFor(chosenDay).forEach(function (h, k) {
+        var s = document.createElement('button');
+        s.type = 'button'; s.className = 'slot'; s.textContent = fmt(h); s.setAttribute('aria-pressed', 'false');
+        var seed = (chosenDay.getDate() * 7 + k * 13) % 10;
+        if (seed < 4) { s.disabled = true; s.setAttribute('aria-label', fmt(h) + ', complet'); }
+        s.addEventListener('click', function () {
+          slotsEl.querySelectorAll('.slot').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          s.setAttribute('aria-pressed', 'true');
+          chosenSlot = fmt(h);
+          update();
+        });
+        slotsEl.appendChild(s);
+      });
+      update();
+    }
+    function update() {
+      if (chosenDay && chosenSlot) {
+        var label = service.options[service.selectedIndex].value.split(' · ')[0];
+        summary.innerHTML = '<b>' + label + '</b><br>' + DOW[chosenDay.getDay()] + ' ' + chosenDay.getDate() + ' ' + MONTHS[chosenDay.getMonth()] + ' à ' + chosenSlot;
+        confirm.disabled = false;
+      } else {
+        summary.textContent = chosenDay ? 'Choisissez une heure.' : 'Choisissez un jour.';
+        confirm.disabled = true;
+      }
+    }
+    service.addEventListener('change', update);
+    confirm.addEventListener('click', function () { if (window.openDemo) window.openDemo('booking'); });
+    slotsEl.innerHTML = '<p style="grid-column:1/-1;margin:0;color:#7b6d62;font-size:15px">Sélectionnez d\'abord un jour.</p>';
+    update();
+  })();
+
+  /* Carrousel d'avis */
+  (function () {
+    var slides = document.querySelectorAll('.testi__slide');
+    var dots = document.querySelectorAll('.dots button');
+    var i = 0, timer;
+    function show(n) {
+      slides[i].classList.remove('is-active'); dots[i].removeAttribute('aria-current');
+      i = n; slides[i].classList.add('is-active'); dots[i].setAttribute('aria-current', 'true');
+    }
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { show(n); clearInterval(timer); }); });
+    timer = setInterval(function () { show((i + 1) % slides.length); }, 6000);
+  })();
+
+  /* Jour actuel dans les horaires */
+  (function () {
+    var row = document.querySelector('[data-hours] [data-day="' + new Date().getDay() + '"]');
+    if (row) row.classList.add('today');
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exemples de sites · Site par Mathieu</title>
+<meta name="description" content="Exemples de sites réalisés par Site par Mathieu pour les artisans et commerçants : garage, paysagiste, plombier, coiffeur, boulangerie.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exemples de sites · Site par Mathieu">
+<meta property="og:description" content="Garage, paysagiste, plombier, coiffeur, boulangerie : découvrez à quoi pourrait ressembler votre site.">
+<meta property="og:image" content="https://images.pexels.com/photos/9146943/pexels-photo-9146943.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c3aed'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='32' text-anchor='middle' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/demo.css">
+<style>
+  :root { --bg: #f5f5f4; --ink: #0d0d0d; --muted: #6b6b70; --violet: #7c3aed; --violet-2: #6d28d9; --violet-soft: #f1ebff; --line: #e6e4e1; --radius: 22px; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; opacity: .45; mask-image: linear-gradient(180deg, #000 0%, transparent 60%); -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 60%); }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; font: 600 16px/1 "Inter", sans-serif; text-decoration: none; transition: transform .2s, background .2s, box-shadow .2s; border: 0; cursor: pointer; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--violet { background: var(--violet); color: #fff; box-shadow: 0 12px 28px rgba(124,58,237,.3); }
+  .btn--violet:hover { background: var(--violet-2); }
+  .btn--white { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .btn--wa { background: #25d366; color: #fff; box-shadow: 0 12px 28px rgba(37,211,102,.28); }
+
+  .header { padding: 22px 0; }
+  .header__in { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; letter-spacing: -0.02em; }
+  .brand i { width: 12px; height: 12px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 5px var(--violet-soft); }
+  .header .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
+
+  .hero { padding: 70px 0 60px; text-align: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); padding: 8px 14px; border-radius: 99px; font-size: 14px; font-weight: 600; }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--violet); }
+  .hero h1 { font-size: clamp(40px, 6.4vw, 78px); line-height: 1.02; letter-spacing: -0.045em; margin: 24px auto 22px; max-width: 900px; font-weight: 800; }
+  .hero h1 span { color: var(--violet); }
+  .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 34px; font-size: clamp(17px, 1.8vw, 19px); }
+  .hero__btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; padding-bottom: 40px; }
+  .demo { grid-column: span 2; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; display: flex; flex-direction: column; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+  .demo:nth-child(4), .demo:nth-child(5) { grid-column: span 3; }
+  .demo:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(20,10,40,.12); }
+  .demo__shot { position: relative; aspect-ratio: 16 / 10; background: #eee; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .demo__shot::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 26px; background: #f7f7f6; border-bottom: 1px solid var(--line); z-index: 1; }
+  .demo__shot::after { content: ""; position: absolute; top: 9px; left: 12px; width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; box-shadow: 13px 0 0 #febc2e, 26px 0 0 #28c840; z-index: 2; }
+  .demo__shot img { position: absolute; top: 26px; left: 0; width: 100%; height: calc(100% - 26px); object-fit: cover; object-position: top; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .demo:hover .demo__shot img { transform: scale(1.04); }
+  .demo__body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+  .demo__trade { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); }
+  .demo h2 { font-size: 23px; letter-spacing: -0.03em; margin: 6px 0 10px; line-height: 1.2; }
+  .demo p { margin: 0 0 16px; color: var(--muted); font-size: 15.5px; flex: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .chips span { font-size: 13px; font-weight: 600; background: var(--bg); border: 1px solid var(--line); padding: 5px 10px; border-radius: 99px; }
+  .demo__cta { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: var(--ink); }
+  .demo__cta .ic { transition: transform .3s; }
+  .demo:hover .demo__cta .ic { transform: translateX(4px); }
+
+  .included { margin: 70px 0; background: #0d0d0d; color: #e7e5e4; border-radius: 30px; padding: clamp(30px, 5vw, 64px); display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; position: relative; overflow: hidden; isolation: isolate; }
+  .included::before { content: ""; position: absolute; width: 520px; height: 520px; right: -180px; top: -240px; border-radius: 50%; background: radial-gradient(circle, rgba(124,58,237,.5), transparent 65%); z-index: -1; }
+  .included h2 { font-size: clamp(32px, 4.2vw, 50px); line-height: 1.06; letter-spacing: -0.04em; margin: 0 0 16px; color: #fff; }
+  .included h2 span { color: #a78bfa; }
+  .included p { color: #a8a29e; margin: 0; }
+  .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .feat div { display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 16px; font-size: 15.5px; }
+  .feat .ic { color: #a78bfa; margin-top: 2px; }
+  .feat b { color: #fff; display: block; font-weight: 600; }
+
+  .cta { text-align: center; padding: 30px 0 90px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.04em; line-height: 1.08; margin: 0 auto 14px; max-width: 760px; }
+  .cta p { color: var(--muted); margin: 0 auto 30px; max-width: 600px; }
+  .cta__btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+  .footer { border-top: 1px solid var(--line); padding: 26px 0 36px; color: var(--muted); font-size: 14px; }
+  .footer__in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .footer a { text-decoration: none; font-weight: 600; color: var(--ink); }
+
+
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .demo, .demo:nth-child(4), .demo:nth-child(5) { grid-column: span 1; }
+    .demo:nth-child(5) { grid-column: span 2; }
+    .included { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .header .btn span { display: none; }
+    .hero { padding: 40px 0 40px; }
+    .hero__btns .btn, .cta__btns .btn { width: 100%; }
+    .grid { grid-template-columns: 1fr; }
+    .demo:nth-child(5) { grid-column: span 1; }
+    .feat { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7.5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2 2.3 4.2 4.6 4.8l1-1.2 1.9.8-.4 1.6c-3.5.3-7.6-3.6-7.6-7.4l1.6-.4.8 1.9z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="https://siteparmathieu.com" target="_blank" rel="noopener"><i></i>Site par Mathieu</a>
+    <a class="btn btn--white" href="https://wa.me/33650645820?text=Bonjour%20Mathieu%2C%20j%27ai%20vu%20vos%20exemples%20de%20sites%20et%20je%20voudrais%20un%20site%20pour%20mon%20entreprise." target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span>Me contacter</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill" data-reveal><i></i>Exemples de sites · artisans &amp; commerçants</span>
+      <h1 data-reveal style="--d:.06s">Votre futur site, <span>en vrai</span>, avant même de commencer.</h1>
+      <p data-reveal style="--d:.12s">Voici cinq exemples de sites que je réalise pour les artisans et les commerces de proximité. Les entreprises sont fictives, mais tout le reste fonctionne : version mobile, bouton d'appel, demande de devis, réservation, commande en ligne. Le vôtre sera 100&nbsp;% personnalisé et livré en 7 jours.</p>
+      <div class="hero__btns" data-reveal style="--d:.18s">
+        <a class="btn btn--violet" href="#exemples">Voir les exemples</a>
+        <a class="btn btn--white" href="https://siteparmathieu.com" target="_blank" rel="noopener">Découvrir l'offre</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap grid" id="exemples">
+    <a class="demo" href="garage/" data-reveal>
+      <div class="demo__shot"><img src="shots/garage.jpg" alt="Aperçu du site Garage Lemaire" loading="lazy"></div>
+      <div class="demo__body">
+        <span class="demo__trade">Garagiste</span>
+        <h2>Garage Lemaire</h2>
+        <p>Un site sombre et percutant qui met en avant les tarifs et la prise de rendez-vous.</p>
+        <div class="chips"><span>Tarifs</span><span>Prise de RDV</span><span>Horaires du jour</span></div>
+        <span class="demo__cta">Voir le site <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+    <a class="demo" href="paysagiste/" data-reveal style="--d:.06s">
+      <div class="demo__shot"><img src="shots/paysagiste.jpg" alt="Aperçu du site Rivière Paysages" loading="lazy"></div>
+      <div class="demo__body">
+        <span class="demo__trade">Paysagiste</span>
+        <h2>Rivière Paysages</h2>
+        <p>Un site élégant et naturel, avec un simulateur de crédit d'impôt qui convainc les clients.</p>
+        <div class="chips"><span>Réalisations</span><span>Simulateur</span><span>Devis</span></div>
+        <span class="demo__cta">Voir le site <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+    <a class="demo" href="plombier/" data-reveal style="--d:.12s">
+      <div class="demo__shot"><img src="shots/plombier.jpg" alt="Aperçu du site Vauclair Plomberie" loading="lazy"></div>
+      <div class="demo__body">
+        <span class="demo__trade">Plombier chauffagiste</span>
+        <h2>Vauclair Plomberie</h2>
+        <p>Un site rassurant, pensé pour l'urgence : le bouton d'appel est toujours sous le pouce.</p>
+        <div class="chips"><span>Urgence 7j/7</span><span>FAQ</span><span>Zone d'intervention</span></div>
+        <span class="demo__cta">Voir le site <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+    <a class="demo" href="coiffure/" data-reveal>
+      <div class="demo__shot"><img src="shots/coiffure.jpg" alt="Aperçu du site Maison Lila" loading="lazy"></div>
+      <div class="demo__body">
+        <span class="demo__trade">Salon de coiffure</span>
+        <h2>Maison Lila</h2>
+        <p>Un site chic avec la carte des prestations et un module de réservation en ligne.</p>
+        <div class="chips"><span>Réservation en ligne</span><span>Carte des tarifs</span><span>Instagram</span></div>
+        <span class="demo__cta">Voir le site <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+    <a class="demo" href="boulangerie/" data-reveal style="--d:.06s">
+      <div class="demo__shot"><img src="shots/boulangerie.jpg" alt="Aperçu du site Le Fournil de Louise" loading="lazy"></div>
+      <div class="demo__body">
+        <span class="demo__trade">Boulangerie pâtisserie</span>
+        <h2>Le Fournil de Louise</h2>
+        <p>Un site chaleureux avec commande en ligne à retirer en boutique et horaires en direct.</p>
+        <div class="chips"><span>Click &amp; collect</span><span>Ouvert / fermé en direct</span><span>Commandes</span></div>
+        <span class="demo__cta">Voir le site <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+  </section>
+
+  <section class="wrap">
+    <div class="included" data-reveal>
+      <div>
+        <h2>Ce que vous obtenez <span>avec votre site.</span></h2>
+        <p>Je m'occupe de tout, de A à Z. Un appel d'une heure pour comprendre votre métier, et votre site est en ligne 7 jours plus tard.</p>
+      </div>
+      <div class="feat">
+        <div><svg class="ic"><use href="#i-check"/></svg><span><b>Design sur mesure</b>Votre logo, vos couleurs, vos photos.</span></div>
+        <div><svg class="ic"><use href="#i-check"/></svg><span><b>Parfait sur mobile</b>Là où vos clients vous cherchent.</span></div>
+        <div><svg class="ic"><use href="#i-check"/></svg><span><b>Appel en un geste</b>Bouton d'appel et formulaire de contact.</span></div>
+        <div><svg class="ic"><use href="#i-check"/></svg><span><b>Livré en 7 jours</b>Sans que vous ayez à y penser.</span></div>
+        <div><svg class="ic"><use href="#i-check"/></svg><span><b>Hébergement inclus</b>Rien d'autre à payer pour être en ligne.</span></div>
+        <div><svg class="ic"><use href="#i-check"/></svg><span><b>Sans engagement</b>Un prix clair, sans surprise.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2 data-reveal>Votre métier n'est pas dans la liste&nbsp;?</h2>
+      <p data-reveal style="--d:.06s">Électricien, couvreur, onglerie, restaurant, auto-école… Je crée un site adapté à chaque activité. Parlons de la vôtre.</p>
+      <div class="cta__btns" data-reveal style="--d:.12s">
+        <a class="btn btn--wa" href="https://wa.me/33650645820?text=Bonjour%20Mathieu%2C%20j%27ai%20vu%20vos%20exemples%20de%20sites%20et%20je%20voudrais%20un%20site%20pour%20mon%20entreprise." target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Écrire sur WhatsApp</a>
+        <a class="btn btn--violet" href="https://siteparmathieu.com" target="_blank" rel="noopener">siteparmathieu.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in"><span>© <span data-year>2026</span> Site par Mathieu</span><span>Entreprises fictives à titre d'exemple · Photos Pexels</span></div>
+</footer>
+
+<script src="assets/demo.js"></script>
+</body>
+</html>

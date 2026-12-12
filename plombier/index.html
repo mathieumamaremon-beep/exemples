@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vauclair Plomberie &amp; Chauffage · Plombier à Cergy 7j/7</title>
+<meta name="description" content="Plombier chauffagiste à Cergy et dans le Val-d'Oise : dépannage 7j/7, fuites, chauffe-eau, chaudière, salle de bain. Devis gratuit, prix annoncés à l'avance.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b2545">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vauclair Plomberie & Chauffage · Plombier à Cergy 7j/7">
+<meta property="og:description" content="Exemple de site pour plombier chauffagiste, réalisé par Site par Mathieu.">
+<meta property="og:image" content="https://images.pexels.com/photos/39885416/pexels-photo-39885416.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f6feb'/%3E%3Cpath d='M32 12s14 15 14 25a14 14 0 0 1-28 0c0-10 14-25 14-25z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  :root {
+    --navy: #0b2545;
+    --navy-2: #13315c;
+    --blue: #1f6feb;
+    --blue-2: #1a5fd0;
+    --sky: #eaf2ff;
+    --sky-2: #d6e6ff;
+    --orange: #ff6b2c;
+    --orange-2: #f05a18;
+    --bg: #f7f9fc;
+    --ink: #0f1b2d;
+    --muted: #5a6b82;
+    --line: #e1e8f2;
+    --radius: 18px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.6 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3, h4 { font-family: "Manrope", "Inter", sans-serif; letter-spacing: -0.025em; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; font: 700 13px/1 "Manrope", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); background: var(--sky); padding: 8px 12px; border-radius: 99px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; border-radius: 14px; font: 700 16.5px/1 "Manrope", sans-serif; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--orange { background: var(--orange); color: #fff; box-shadow: 0 10px 24px rgba(255,107,44,.28); }
+  .btn--orange:hover { background: var(--orange-2); }
+  .btn--blue { background: var(--blue); color: #fff; box-shadow: 0 10px 24px rgba(31,111,235,.25); }
+  .btn--blue:hover { background: var(--blue-2); }
+  .btn--white { background: #fff; color: var(--navy); border: 1.5px solid var(--line); }
+  .btn--white:hover { border-color: var(--blue); }
+
+  /* Bandeau urgence */
+  .urgent { background: var(--navy); color: #dbe6f6; font-size: 14.5px; }
+  .urgent__in { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 44px; flex-wrap: wrap; padding: 6px 0; text-align: center; }
+  .pulse { width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52,211,153,.6); animation: pulse 2s infinite; flex: none; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+  .urgent__in > span:not(.pulse) { white-space: normal; }
+  .urgent a { white-space: nowrap; color: #fff; font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--orange); }
+
+  /* En-tête */
+  .header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.9); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
+  .header.is-scrolled { border-color: var(--line); box-shadow: 0 6px 24px rgba(11,37,69,.06); }
+  .header__in { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; white-space: nowrap; }
+  .logo__mark { width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(145deg, #2f80ff, #1559c7); display: grid; place-items: center; color: #fff; box-shadow: 0 8px 18px rgba(31,111,235,.3); }
+  .logo__mark svg { width: 24px; height: 24px; fill: #fff; }
+  .logo__name { font: 800 21px/1 "Manrope", sans-serif; color: var(--navy); letter-spacing: -0.03em; }
+  .logo__name small { display: block; font: 600 12px/1.2 "Inter", sans-serif; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+  .nav { display: flex; gap: 30px; }
+  .nav a { text-decoration: none; font-weight: 600; font-size: 15.5px; color: #34445c; transition: color .2s; }
+  .nav a:hover { color: var(--blue); }
+  .header__right { display: flex; align-items: center; gap: 10px; }
+  .header .btn { min-height: 46px; padding: 0 18px; font-size: 15.5px; }
+  .burger { display: none; width: 46px; height: 46px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 18px; height: 2px; background: currentColor; margin: auto; position: relative; transition: .3s; border-radius: 2px; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+  .burger span::before { top: -6px; } .burger span::after { top: 6px; }
+  .menu-open .burger span { background: transparent; }
+  .menu-open .burger span::before { top: 0; transform: rotate(45deg); }
+  .menu-open .burger span::after { top: 0; transform: rotate(-45deg); }
+
+  /* Héros */
+  .hero { background: linear-gradient(180deg, #fff 0%, var(--bg) 100%); padding: 64px 0 90px; overflow: hidden; }
+  .hero__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 60px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 5.4vw, 70px); line-height: 1.03; margin: 20px 0 22px; font-weight: 800; color: var(--navy); }
+  .hero h1 span { color: var(--blue); }
+  .hero p.lead { font-size: clamp(17px, 1.7vw, 19.5px); color: var(--muted); margin: 0 0 32px; max-width: 540px; }
+  .hero__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero__checks { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 30px; font-size: 15px; font-weight: 600; color: #34445c; }
+  .hero__checks span { display: inline-flex; align-items: center; gap: 8px; }
+  .hero__checks .ic { color: #16a34a; width: 20px; height: 20px; stroke-width: 2.4; }
+  .hero__media { position: relative; }
+  .hero__media > img { border-radius: 28px; aspect-ratio: 5 / 5.4; object-fit: cover; width: 100%; box-shadow: 0 40px 80px rgba(11,37,69,.18); }
+  .float { position: absolute; background: #fff; border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 40px rgba(11,37,69,.15); font-size: 14px; color: var(--muted); animation: floaty 6s ease-in-out infinite; }
+  .float b { display: block; color: var(--navy); font: 800 17px/1.2 "Manrope", sans-serif; }
+  .float__ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+  .float--1 { left: -34px; top: 40px; }
+  .float--2 { right: -20px; bottom: 120px; animation-delay: -2s; }
+  .float--3 { left: 24px; bottom: -26px; animation-delay: -4s; }
+  @keyframes floaty { 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+
+  /* Logos / chiffres */
+  .numbers { border-block: 1px solid var(--line); background: #fff; }
+  .numbers__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .num { padding: 30px 20px; text-align: center; border-right: 1px solid var(--line); }
+  .num:last-child { border-right: 0; }
+  .num b { display: block; font: 800 38px/1 "Manrope", sans-serif; color: var(--navy); letter-spacing: -0.03em; }
+  .num span { font-size: 14.5px; color: var(--muted); }
+
+  section { scroll-margin-top: 84px; }
+  .section { padding: 110px 0; }
+  .section--tint { background: var(--bg); }
+  .head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+  .head h2 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.08; margin: 18px 0 16px; color: var(--navy); font-weight: 800; }
+  .head p { color: var(--muted); margin: 0; font-size: 18px; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .svc { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 28px; transition: transform .3s, box-shadow .3s, border-color .3s; display: flex; flex-direction: column; }
+  .svc:hover { transform: translateY(-5px); box-shadow: 0 26px 50px rgba(11,37,69,.1); border-color: var(--sky-2); }
+  .svc__ic { width: 58px; height: 58px; border-radius: 16px; background: var(--sky); color: var(--blue); display: grid; place-items: center; margin-bottom: 22px; }
+  .svc__ic .ic { width: 28px; height: 28px; }
+  .svc--urgent .svc__ic { background: #fff1ea; color: var(--orange); }
+  .svc h3 { font-size: 22px; margin: 0 0 10px; color: var(--navy); font-weight: 800; }
+  .svc p { margin: 0 0 18px; color: var(--muted); font-size: 16px; flex: 1; }
+  .svc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 15px; color: #34445c; }
+  .svc li { display: flex; gap: 8px; align-items: center; }
+  .svc li .ic { width: 17px; height: 17px; color: var(--blue); stroke-width: 2.4; }
+  .svc__badge { align-self: flex-start; font: 700 12px/1 "Manrope", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--orange-2); background: #fff1ea; padding: 6px 10px; border-radius: 99px; margin-bottom: 14px; }
+
+  /* Tarifs */
+  .prices { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: stretch; }
+  .table { background: #fff; border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; }
+  .table__row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 19px 26px; border-bottom: 1px solid var(--line); }
+  .table__row:last-child { border-bottom: 0; }
+  .table__row strong { display: block; font-weight: 600; }
+  .table__row small { color: var(--muted); font-size: 14px; }
+  .table__row .p { font: 800 22px/1 "Manrope", sans-serif; color: var(--navy); white-space: nowrap; }
+  .table__row .p em { font: 500 13px/1 "Inter", sans-serif; color: var(--muted); font-style: normal; margin-right: 4px; }
+  .guarantee { background: var(--navy); color: #c9d7ec; border-radius: var(--radius); padding: 36px 32px; display: flex; flex-direction: column; position: relative; overflow: hidden; isolation: isolate; }
+  .guarantee::after { content: ""; position: absolute; width: 300px; height: 300px; right: -100px; bottom: -120px; border-radius: 50%; background: radial-gradient(circle, rgba(31,111,235,.55), transparent 65%); z-index: -1; }
+  .guarantee h3 { color: #fff; font-size: 28px; margin: 16px 0 14px; line-height: 1.15; }
+  .guarantee ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 14px; }
+  .guarantee li { display: flex; gap: 12px; }
+  .guarantee li .ic { color: #6ee7b7; margin-top: 2px; stroke-width: 2.3; }
+  .guarantee li b { color: #fff; }
+  .guarantee .btn { margin-top: auto; }
+
+  /* Réalisations */
+  .bath { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
+  .bath figure { margin: 0; border-radius: var(--radius); overflow: hidden; position: relative; aspect-ratio: 4 / 4.4; }
+  .bath figure:first-child { aspect-ratio: auto; }
+  .bath img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .bath figure:hover img { transform: scale(1.05); }
+  .bath figcaption { position: absolute; left: 14px; bottom: 14px; right: 14px; background: rgba(255,255,255,.94); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--muted); }
+  .bath figcaption b { display: block; color: var(--navy); font: 800 16px/1.2 "Manrope", sans-serif; }
+
+  /* Zone */
+  .zone { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+  .zone h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; margin: 18px 0 16px; color: var(--navy); font-weight: 800; }
+  .zone p { color: var(--muted); margin: 0 0 24px; }
+  .cities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cities span { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 15px; font-weight: 600; color: #34445c; }
+  .cities span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); flex: none; }
+  .map { border-radius: 22px; overflow: hidden; height: 420px; border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(11,37,69,.1); }
+  .map iframe { width: 100%; height: 100%; border: 0; }
+
+  /* Avis */
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .rv { background: #fff; border-radius: var(--radius); padding: 28px; border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .rv__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .rv__stars { color: #f5a400; letter-spacing: 2px; }
+  .rv__g { font-size: 13px; color: var(--muted); }
+  .rv p { margin: 0 0 22px; color: #2a3a52; flex: 1; }
+  .rv__who { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+  .rv__who b { display: block; color: var(--navy); }
+  .rv__who small { color: var(--muted); }
+  .av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; }
+  .fict { text-align: center; color: #8a98ad; font-size: 13px; margin-top: 18px; }
+
+  /* FAQ */
+  .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+  .faq details { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 0 24px; transition: border-color .2s, box-shadow .2s; }
+  .faq details[open] { border-color: var(--sky-2); box-shadow: 0 16px 30px rgba(11,37,69,.06); }
+  .faq summary { list-style: none; cursor: pointer; padding: 22px 0; font: 700 18px/1.35 "Manrope", sans-serif; color: var(--navy); display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; width: 32px; height: 32px; border-radius: 50%; background: var(--sky); color: var(--blue); display: grid; place-items: center; font: 600 22px/1 "Inter", sans-serif; flex: none; transition: transform .3s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { margin: 0 0 22px; color: var(--muted); }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+  .contact__side h2 { font-size: clamp(34px, 4.2vw, 52px); line-height: 1.08; margin: 18px 0 16px; color: var(--navy); font-weight: 800; }
+  .contact__side > p { color: var(--muted); margin: 0 0 28px; }
+  .callcard { display: flex; align-items: center; gap: 16px; background: var(--orange); color: #fff; padding: 22px 24px; border-radius: 18px; text-decoration: none; box-shadow: 0 20px 40px rgba(255,107,44,.3); transition: transform .2s; }
+  .callcard:hover { transform: translateY(-3px); }
+  .callcard .ic { width: 50px; height: 50px; padding: 12px; background: rgba(255,255,255,.2); border-radius: 14px; }
+  .callcard small { display: block; font-size: 14px; opacity: .9; }
+  .callcard b { font: 800 28px/1.1 "Manrope", sans-serif; letter-spacing: -0.02em; }
+  .hours { margin-top: 18px; background: var(--bg); border-radius: 18px; padding: 22px 24px; display: grid; gap: 10px; font-size: 15.5px; }
+  .hours div { display: flex; justify-content: space-between; gap: 10px; }
+  .hours b { color: var(--navy); }
+  .form { background: #fff; border-radius: 24px; padding: clamp(24px, 4vw, 40px); border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(11,37,69,.08); }
+  .form h3 { font-size: 26px; color: var(--navy); margin: 0 0 6px; font-weight: 800; }
+  .form > p { color: var(--muted); margin: 0 0 24px; font-size: 15.5px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: grid; gap: 7px; }
+  .field--full { grid-column: 1 / -1; }
+  .field label { font-size: 14px; font-weight: 600; color: #34445c; }
+  .field input, .field select, .field textarea { width: 100%; font: 400 16px/1.4 "Inter", sans-serif; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; -webkit-appearance: none; appearance: none; }
+  .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231f6feb' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); background: #fff; box-shadow: 0 0 0 4px rgba(31,111,235,.12); }
+  .field textarea { min-height: 110px; resize: vertical; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #fff7f2; border: 1.5px solid #ffd9c7; padding: 14px 16px; border-radius: 12px; cursor: pointer; }
+  .toggle b { color: var(--orange-2); display: block; font-size: 15px; }
+  .toggle small { color: var(--muted); font-size: 13.5px; }
+  .toggle input { position: absolute; opacity: 0; }
+  .switch { width: 46px; height: 28px; border-radius: 99px; background: #e5d6cd; position: relative; transition: background .2s; flex: none; }
+  .switch::after { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: transform .2s; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .toggle input:checked + .switch { background: var(--orange); }
+  .toggle input:checked + .switch::after { transform: translateX(18px); }
+  .toggle input:focus-visible + .switch { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .upload { display: flex; align-items: center; gap: 12px; border: 1.5px dashed #c4d3e8; border-radius: 12px; padding: 14px 16px; color: var(--muted); font-size: 15px; cursor: pointer; background: var(--bg); }
+  .upload .ic { color: var(--blue); }
+  .upload input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .form .btn { width: 100%; margin-top: 18px; }
+  .form__small { text-align: center; color: #8a98ad; font-size: 13.5px; margin-top: 12px; }
+
+  .footer { background: var(--navy); color: #a9bad3; padding: 70px 0 28px; }
+  .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; }
+  .footer .logo__name { color: #fff; }
+  .footer .logo__name small { color: #8ea3c4; }
+  .footer h5 { color: #fff; font: 800 16px/1 "Manrope", sans-serif; margin: 6px 0 16px; }
+  .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; font-size: 15px; }
+  .footer a { text-decoration: none; }
+  .footer a:hover { color: #fff; }
+  .footer__bottom { margin-top: 50px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+
+  .mobile-bar { display: none; }
+
+  @media (max-width: 1040px) {
+    .nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - 70px); height: calc(100dvh - 70px); background: #fff; flex-direction: column; gap: 6px; padding: 26px 20px; border-top: 1px solid var(--line); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+    .menu-open { overflow: hidden; }
+    .menu-open .nav { opacity: 1; visibility: visible; }
+    .nav a { font: 800 30px/1 "Manrope", sans-serif; color: var(--navy); padding: 16px 4px; border-bottom: 1px solid var(--line); }
+    .burger { display: block; }
+    .header .btn--white { display: none; }
+    .hero__grid, .prices, .zone, .contact { grid-template-columns: 1fr; }
+    .hero__media { max-width: 560px; margin-inline: auto; width: 100%; }
+    .float--1 { left: -10px; }
+    .float--2 { right: -6px; }
+    .services, .reviews { grid-template-columns: 1fr 1fr; }
+    .numbers__grid { grid-template-columns: 1fr 1fr; }
+    .num:nth-child(2) { border-right: 0; }
+    .num:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .bath { grid-template-columns: 1fr 1fr; }
+    .bath figure:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 16px; padding-bottom: 80px; }
+    .header__in { height: 70px; }
+    .header .btn--orange { display: none; }
+    .hide-sm { display: none; }
+    .urgent__in { gap: 8px; font-size: 13.5px; }
+    .logo__name { font-size: 19px; }
+    .hero { padding: 40px 0 70px; }
+    .hero__btns .btn { flex: 1 1 100%; }
+    .float { padding: 10px 12px; font-size: 12.5px; }
+    .float b { font-size: 15px; }
+    .float__ic { width: 36px; height: 36px; }
+    .float--3 { display: none; }
+    .services, .reviews, .fields, .footer__grid, .cities { grid-template-columns: 1fr 1fr; }
+    .services, .reviews, .fields, .footer__grid { grid-template-columns: 1fr; }
+    .section { padding: 80px 0; }
+    .table__row { padding: 16px 18px; }
+    .table__row .p { font-size: 19px; }
+    .bath { grid-template-columns: 1fr; }
+    .bath figure:first-child { grid-column: auto; }
+    .bath figure { aspect-ratio: 4 / 3.4; }
+    .map { height: 300px; }
+    .num { padding: 22px 12px; }
+    .num b { font-size: 30px; }
+    .mobile-bar { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+    .mobile-bar .btn { min-height: 54px; padding: 0 10px; white-space: nowrap; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5s7.5 8 7.5 13a7.5 7.5 0 0 1-15 0c0-5 7.5-13 7.5-13z"/></symbol>
+  <symbol id="i-leak" viewBox="0 0 24 24"><path d="M3 7h7a3 3 0 0 1 3 3v1"/><path d="M3 4v6"/><path d="M13 15.5s2.5 2.7 2.5 4.2a2.5 2.5 0 0 1-5 0c0-1.5 2.5-4.2 2.5-4.2z"/><path d="M17 8h4M19 6v4"/></symbol>
+  <symbol id="i-pipe" viewBox="0 0 24 24"><path d="M4 4h6v6h6v6"/><path d="M4 8h2M14 16v2M16 20h4v-4"/><rect x="14" y="16" width="6" height="4" rx="1"/></symbol>
+  <symbol id="i-boiler" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="2.5"/><circle cx="12" cy="9" r="2.6"/><path d="M8.5 14h7M9 18v3M15 18v3"/></symbol>
+  <symbol id="i-heat" viewBox="0 0 24 24"><path d="M12 21a5 5 0 0 0 5-5c0-3.5-3-5.5-3-9 0 0-1.5 1-2.2 3.2C11.2 8.5 10 7 10 7c-1 2.5-3 4.6-3 9a5 5 0 0 0 5 5z"/></symbol>
+  <symbol id="i-pac" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><circle cx="15" cy="11" r="3.4"/><path d="M15 7.6v6.8M11.6 11h6.8M6.5 8.5h3M6.5 11h3M6.5 13.5h3M6 17v2.5M18 17v2.5"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 12h18v2.5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V5.5A2.5 2.5 0 0 1 8.5 3h0A2.5 2.5 0 0 1 11 5.5M7 19.5l-1 2M17 19.5l1 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.2 3.5h3.6l1.8 4.6-2.3 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2.3 4.6 1.8v3.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.2 5.6a2 2 0 0 1 2-2.1z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M8.5 12.2 11 14.7l4.6-4.9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+</svg>
+
+<div class="demo-ribbon"><span class="dot"></span>Site de démonstration · entreprise fictive. Réalisé par <a href="https://siteparmathieu.com" target="_blank" rel="noopener">Site par Mathieu</a> · <a href="../">Voir d'autres exemples</a></div>
+
+<div class="urgent">
+  <div class="wrap urgent__in"><span class="pulse"></span><span><span class="hide-sm">Fuite d'eau ou panne de chauffage&nbsp;? </span>Intervention en moins de 2&nbsp;h, 7j/7 :</span><a href="tel:+33199007728">01 99 00 77 28</a></div>
+</div>
+
+<header class="header" data-header>
+  <div class="wrap header__in">
+    <a href="#top" class="logo" aria-label="Vauclair Plomberie, accueil">
+      <span class="logo__mark"><svg viewBox="0 0 24 24"><path d="M12 2.5s7.5 8 7.5 13a7.5 7.5 0 0 1-15 0c0-5 7.5-13 7.5-13z"/></svg></span>
+      <span class="logo__name">Vauclair<small>Plomberie &amp; Chauffage</small></span>
+    </a>
+    <nav class="nav" data-menu aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#zone">Zone</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="header__right">
+      <a class="btn btn--white" href="#contact">Devis gratuit</a>
+      <a class="btn btn--orange" href="tel:+33199007728"><svg class="ic"><use href="#i-phone"/></svg>Appeler</a>
+      <button class="burger" type="button" data-menu-toggle aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="tag" data-reveal><svg class="ic" style="width:16px;height:16px"><use href="#i-clock"/></svg>Disponible 7j/7 · Cergy et Val-d'Oise</span>
+        <h1 data-reveal style="--d:.08s">Votre plombier chauffagiste <span>à Cergy</span>, en moins de 2&nbsp;heures.</h1>
+        <p class="lead" data-reveal style="--d:.16s">Fuite, chauffe-eau en panne, chaudière à entretenir ou salle de bain à refaire : un artisan qualifié, des prix annoncés avant d'intervenir, un travail garanti.</p>
+        <div class="hero__btns" data-reveal style="--d:.24s">
+          <a class="btn btn--orange" href="tel:+33199007728"><svg class="ic"><use href="#i-phone"/></svg>01 99 00 77 28</a>
+          <a class="btn btn--white" href="#contact">Demander un devis gratuit</a>
+        </div>
+        <div class="hero__checks" data-reveal style="--d:.32s">
+          <span><svg class="ic"><use href="#i-check"/></svg>Devis gratuit</span>
+          <span><svg class="ic"><use href="#i-check"/></svg>Garantie décennale</span>
+          <span><svg class="ic"><use href="#i-check"/></svg>Paiement en 3 fois</span>
+        </div>
+      </div>
+      <div class="hero__media" data-reveal style="--d:.15s">
+        <img src="https://images.pexels.com/photos/39885416/pexels-photo-39885416.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Plombier cintrant un tuyau de cuivre dans son atelier" width="1200" height="1300" fetchpriority="high">
+        <div class="float float--1"><span class="float__ic" style="background:#fff1ea;color:#ff6b2c"><svg class="ic"><use href="#i-clock"/></svg></span><div><b>&lt; 2 h</b>délai d'intervention</div></div>
+        <div class="float float--2"><span class="float__ic" style="background:#fff7e0;color:#f5a400"><svg class="ic" style="fill:currentColor;stroke:none"><use href="#i-star"/></svg></span><div><b>4,9/5</b>213 avis clients</div></div>
+        <div class="float float--3"><span class="float__ic" style="background:#e7f8ef;color:#16a34a"><svg class="ic"><use href="#i-shield"/></svg></span><div><b>Prix fixés</b>avant l'intervention</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="numbers">
+    <div class="wrap numbers__grid">
+      <div class="num"><b>3 200+</b><span>interventions réalisées</span></div>
+      <div class="num"><b>&lt; 2 h</b><span>pour une urgence</span></div>
+      <div class="num"><b>12 ans</b><span>d'expérience</span></div>
+      <div class="num"><b>7j/7</b><span>dimanches et jours fériés</span></div>
+    </div>
+  </div>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="head">
+        <span class="tag">Nos services</span>
+        <h2>Un seul numéro pour toute votre plomberie et votre chauffage.</h2>
+        <p>Dépannage urgent ou projet de rénovation, nous intervenons chez les particuliers, les copropriétés et les commerces.</p>
+      </div>
+      <div class="services">
+        <article class="svc svc--urgent" data-reveal><span class="svc__badge">Urgence 7j/7</span><div class="svc__ic"><svg class="ic"><use href="#i-leak"/></svg></div><h3>Fuites &amp; dépannage</h3><p>Recherche de fuite, robinetterie, WC qui coule, dégât des eaux : on arrive vite et on sécurise.</p><ul><li><svg class="ic"><use href="#i-check"/></svg>Intervention en moins de 2&nbsp;h</li><li><svg class="ic"><use href="#i-check"/></svg>Rapport pour votre assurance</li></ul></article>
+        <article class="svc" data-reveal style="--d:.06s"><div class="svc__ic"><svg class="ic"><use href="#i-pipe"/></svg></div><h3>Débouchage</h3><p>Évier, douche, WC ou canalisation principale bouchés : débouchage mécanique ou haute pression.</p><ul><li><svg class="ic"><use href="#i-check"/></svg>Inspection caméra si besoin</li><li><svg class="ic"><use href="#i-check"/></svg>Sans casse</li></ul></article>
+        <article class="svc" data-reveal style="--d:.12s"><div class="svc__ic"><svg class="ic"><use href="#i-heat"/></svg></div><h3>Chauffe-eau</h3><p>Plus d'eau chaude ? Réparation ou remplacement de cumulus et chauffe-eau thermodynamique.</p><ul><li><svg class="ic"><use href="#i-check"/></svg>Remplacement le jour même</li><li><svg class="ic"><use href="#i-check"/></svg>Toutes marques</li></ul></article>
+        <article class="svc" data-reveal><div class="svc__ic"><svg class="ic"><use href="#i-boiler"/></svg></div><h3>Chaudière gaz</h3><p>Entretien annuel obligatoire, dépannage et remplacement par une chaudière à condensation.</p><ul><li><svg class="ic"><use href="#i-check"/></svg>Attestation d'entretien</li><li><svg class="ic"><use href="#i-check"/></svg>Contrat annuel possible</li></ul></article>
+        <article class="svc" data-reveal style="--d:.06s"><div class="svc__ic"><svg class="ic"><use href="#i-pac"/></svg></div><h3>Pompe à chaleur</h3><p>Étude, installation et entretien de pompes à chaleur air/eau pour réduire votre facture.</p><ul><li><svg class="ic"><use href="#i-check"/></svg>Aide au dossier de subventions</li><li><svg class="ic"><use href="#i-check"/></svg>Étude thermique offerte</li></ul></article>
+        <article class="svc" data-reveal style="--d:.12s"><div class="svc__ic"><svg class="ic"><use href="#i-bath"/></svg></div><h3>Salle de bain</h3><p>Rénovation complète clé en main : douche à l'italienne, meuble vasque, carrelage, accessibilité.</p><ul><li><svg class="ic"><use href="#i-check"/></svg>Plans 3D avant travaux</li><li><svg class="ic"><use href="#i-check"/></svg>Un seul interlocuteur</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="tarifs">
+    <div class="wrap">
+      <div class="head">
+        <span class="tag">Tarifs transparents</span>
+        <h2>Vous connaissez le prix avant qu'on commence.</h2>
+        <p>Pas de « frais cachés » ni de facture surprise : le devis est signé avant toute intervention.</p>
+      </div>
+      <div class="prices">
+        <div class="table" data-reveal>
+          <div class="table__row"><div><strong>Déplacement + diagnostic</strong><small>Déduit si vous acceptez le devis</small></div><div class="p">49&nbsp;€</div></div>
+          <div class="table__row"><div><strong>Recherche de fuite</strong><small>Avec rapport pour l'assurance</small></div><div class="p"><em>dès</em>90&nbsp;€</div></div>
+          <div class="table__row"><div><strong>Débouchage WC ou évier</strong><small>Mécanique ou haute pression</small></div><div class="p"><em>dès</em>99&nbsp;€</div></div>
+          <div class="table__row"><div><strong>Remplacement mécanisme de chasse</strong><small>Pièce et main-d'œuvre</small></div><div class="p"><em>dès</em>120&nbsp;€</div></div>
+          <div class="table__row"><div><strong>Entretien annuel chaudière gaz</strong><small>Attestation remise sur place</small></div><div class="p">119&nbsp;€</div></div>
+          <div class="table__row"><div><strong>Remplacement chauffe-eau 200 L</strong><small>Fourniture, pose et évacuation de l'ancien</small></div><div class="p"><em>dès</em>890&nbsp;€</div></div>
+        </div>
+        <div class="guarantee" data-reveal style="--d:.1s">
+          <span class="tag" style="background:rgba(255,255,255,.1);color:#fff;align-self:flex-start">Nos engagements</span>
+          <h3>Le service d'un artisan, la fiabilité d'une entreprise.</h3>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><b>Prix annoncé = prix payé.</b> Le devis est signé avant de commencer.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><b>Chantier propre.</b> Protection des sols, nettoyage en fin d'intervention.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><b>Travail garanti.</b> Pièces et main-d'œuvre, assurance décennale.</span></li>
+          </ul>
+          <a class="btn btn--orange" href="#contact">Obtenir mon devis</a>
+        </div>
+      </div>
+      <p style="text-align:center;color:#8a98ad;font-size:14px;margin-top:18px">Prix TTC indicatifs (TVA réduite à 10&nbsp;% pour les logements de plus de 2 ans).</p>
+    </div>
+  </section>
+
+  <section class="section" id="realisations">
+    <div class="wrap">
+      <div class="head">
+        <span class="tag">Réalisations</span>
+        <h2>Des salles de bain refaites de A à Z.</h2>
+        <p>Plomberie, carrelage, électricité et finitions : nous coordonnons tout, vous n'avez qu'un seul interlocuteur.</p>
+      </div>
+      <div class="bath" data-reveal>
+        <figure><img src="https://images.pexels.com/photos/6980656/pexels-photo-6980656.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Salle de bain moderne avec douche à l'italienne" loading="lazy"><figcaption><b>Douche à l'italienne</b>Rénovation complète · Cergy-le-Haut · 9 jours</figcaption></figure>
+        <figure><img src="https://images.pexels.com/photos/34787745/pexels-photo-34787745.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Salle de bain avec double vasque" loading="lazy"><figcaption><b>Double vasque</b>Osny</figcaption></figure>
+        <figure><img src="https://images.pexels.com/photos/11701114/pexels-photo-11701114.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Salle de bain en marbre avec meuble bleu" loading="lazy"><figcaption><b>Marbre &amp; bleu nuit</b>Pontoise</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="zone">
+    <div class="wrap zone">
+      <div data-reveal>
+        <span class="tag">Zone d'intervention</span>
+        <h2>Basés à Cergy, on intervient dans tout le Val-d'Oise.</h2>
+        <p>Nos techniciens sont répartis sur l'agglomération pour arriver vite, même le dimanche.</p>
+        <div class="cities">
+          <span>Cergy</span><span>Pontoise</span><span>Osny</span><span>Éragny</span><span>Vauréal</span><span>Jouy-le-Moutier</span><span>Saint-Ouen-l'Aumône</span><span>Courdimanche</span><span>Menucourt</span>
+        </div>
+      </div>
+      <div class="map" data-reveal style="--d:.1s"><iframe title="Carte de la zone d'intervention autour de Cergy" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Cergy%2095000&z=11&output=embed"></iframe></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <span class="tag">Avis clients</span>
+        <h2>4,9/5 sur 213 avis.</h2>
+        <p>La satisfaction de nos clients, c'est notre meilleure publicité.</p>
+      </div>
+      <div class="reviews">
+        <article class="rv" data-reveal><div class="rv__top"><span class="rv__stars">★★★★★</span><span class="rv__g">il y a 2 semaines</span></div><p>« Fuite sous l'évier un dimanche matin : le technicien était là 1&nbsp;h après mon appel. Prix annoncé au téléphone respecté. Je garde le numéro&nbsp;! »</p><div class="rv__who"><span class="av" style="background:#1f6feb">A</span><div><b>Amandine L.</b><small>Cergy</small></div></div></article>
+        <article class="rv" data-reveal style="--d:.08s"><div class="rv__top"><span class="rv__stars">★★★★★</span><span class="rv__g">il y a 1 mois</span></div><p>« Salle de bain entièrement refaite en 10 jours. Équipe sérieuse, chantier propre tous les soirs, résultat superbe. »</p><div class="rv__who"><span class="av" style="background:#0f766e">P</span><div><b>Patrick et Hélène G.</b><small>Osny</small></div></div></article>
+        <article class="rv" data-reveal style="--d:.16s"><div class="rv__top"><span class="rv__stars">★★★★★</span><span class="rv__g">il y a 3 mois</span></div><p>« Remplacement de notre chaudière par une pompe à chaleur. Ils nous ont aidés pour les aides de l'État, tout était clair. »</p><div class="rv__who"><span class="av" style="background:#c2410c">Y</span><div><b>Yassine M.</b><small>Vauréal</small></div></div></article>
+      </div>
+      <p class="fict">Avis fictifs, rédigés pour ce site de démonstration.</p>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="faq">
+    <div class="wrap">
+      <div class="head">
+        <span class="tag">Questions fréquentes</span>
+        <h2>Vous vous posez des questions&nbsp;?</h2>
+      </div>
+      <div class="faq" data-reveal>
+        <details open><summary>Combien coûte un déplacement&nbsp;?</summary><p>Le déplacement et le diagnostic sont facturés 49&nbsp;€ TTC. Si vous acceptez notre devis, ce montant est entièrement déduit de la facture.</p></details>
+        <details><summary>Intervenez-vous le soir et le week-end&nbsp;?</summary><p>Oui, nous assurons les urgences 7j/7, y compris le dimanche et les jours fériés. Les tarifs de nuit et de week-end vous sont annoncés au téléphone, avant le déplacement.</p></details>
+        <details><summary>Proposez-vous un contrat d'entretien de chaudière&nbsp;?</summary><p>Oui : pour 119&nbsp;€ par an, nous réalisons l'entretien obligatoire, vous remettons l'attestation et vous bénéficiez d'un déplacement prioritaire en cas de panne.</p></details>
+        <details><summary>Puis-je avoir des aides pour une pompe à chaleur&nbsp;?</summary><p>Selon vos revenus et votre logement, des aides de l'État peuvent réduire fortement le coût d'une pompe à chaleur. Nous vous expliquons les démarches et préparons les documents nécessaires.</p></details>
+        <details><summary>Comment se passe le paiement&nbsp;?</summary><p>Paiement par carte, virement ou chèque à la fin de l'intervention. Pour les gros travaux, un paiement en 3 fois sans frais est possible.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap contact">
+      <div class="contact__side" data-reveal>
+        <span class="tag">Contact</span>
+        <h2>Une urgence&nbsp;? Appelez. Un projet&nbsp;? Écrivez-nous.</h2>
+        <p>Nous répondons à toutes les demandes de devis sous 24&nbsp;h, souvent dans l'heure.</p>
+        <a class="callcard" href="tel:+33199007728"><svg class="ic"><use href="#i-phone"/></svg><div><small>Urgences 7j/7</small><b>01 99 00 77 28</b></div></a>
+        <div class="hours">
+          <div><span>Lundi – Vendredi</span><b>7h30 – 20h</b></div>
+          <div><span>Samedi</span><b>8h – 18h</b></div>
+          <div><span>Dimanche &amp; jours fériés</span><b>Urgences</b></div>
+        </div>
+      </div>
+      <form class="form" data-reveal data-demo="devis" style="--d:.1s">
+        <h3>Demande de devis gratuit</h3>
+        <p>Décrivez votre besoin, on vous rappelle rapidement.</p>
+        <div class="fields">
+          <div class="field"><label for="v-nom">Nom</label><input id="v-nom" required placeholder="Votre nom" autocomplete="name"></div>
+          <div class="field"><label for="v-tel">Téléphone</label><input id="v-tel" type="tel" required placeholder="06 00 00 00 00" autocomplete="tel"></div>
+          <div class="field"><label for="v-cp">Code postal</label><input id="v-cp" inputmode="numeric" placeholder="95000" autocomplete="postal-code"></div>
+          <div class="field"><label for="v-type">Type d'intervention</label>
+            <select id="v-type" required><option value="">Choisir…</option><option>Fuite / dégât des eaux</option><option>Débouchage</option><option>Chauffe-eau</option><option>Chaudière</option><option>Pompe à chaleur</option><option>Salle de bain</option><option>Autre</option></select>
+          </div>
+          <div class="field field--full">
+            <label class="toggle" for="v-urgent"><span><b>C'est urgent</b><small>On vous rappelle dans les 15 minutes</small></span><input type="checkbox" id="v-urgent"><span class="switch"></span></label>
+          </div>
+          <div class="field field--full"><label for="v-msg">Votre besoin</label><textarea id="v-msg" placeholder="Ex. : le chauffe-eau ne chauffe plus depuis ce matin…"></textarea></div>
+          <div class="field field--full"><label class="upload"><svg class="ic"><use href="#i-cam"/></svg><span data-upload-label>Ajouter une photo (facultatif)</span><input type="file" accept="image/*"></label></div>
+        </div>
+        <button class="btn btn--blue" type="submit">Envoyer ma demande</button>
+        <p class="form__small">Réponse sous 24&nbsp;h · Devis gratuit et sans engagement</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo__mark"><svg viewBox="0 0 24 24"><path d="M12 2.5s7.5 8 7.5 13a7.5 7.5 0 0 1-15 0c0-5 7.5-13 7.5-13z"/></svg></span><span class="logo__name">Vauclair<small>Plomberie &amp; Chauffage</small></span></a>
+        <p style="max-width:300px;margin:18px 0 0;font-size:15px">Plombier chauffagiste à Cergy. Dépannage, entretien et rénovation dans tout le Val-d'Oise.</p>
+      </div>
+      <div><h5>Dépannage</h5><ul><li><a href="#services">Fuites</a></li><li><a href="#services">Débouchage</a></li><li><a href="#services">Chauffe-eau</a></li><li><a href="#services">Chaudière</a></li></ul></div>
+      <div><h5>Rénovation</h5><ul><li><a href="#services">Salle de bain</a></li><li><a href="#services">Pompe à chaleur</a></li><li><a href="#realisations">Réalisations</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="tel:+33199007728">01 99 00 77 28</a></li><li><a href="#contact">Devis gratuit</a></li><li>Cergy (95000)</li></ul></div>
+    </div>
+    <div class="footer__bottom"><span>© <span data-year>2026</span> Vauclair Plomberie &amp; Chauffage · Entreprise fictive</span><span>Site de démonstration réalisé par <a href="https://siteparmathieu.com" target="_blank" rel="noopener" style="color:#fff;font-weight:600">Site par Mathieu</a> · Photos Pexels</span></div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn--orange" href="tel:+33199007728"><svg class="ic"><use href="#i-phone"/></svg>Appeler maintenant</a>
+  <a class="btn btn--white" href="#contact">Devis</a>
+</div>
+
+<script src="../assets/demo.js"></script>
+<script>
+  (function () {
+    var input = document.querySelector('.upload input');
+    var label = document.querySelector('[data-upload-label]');
+    if (input && label) input.addEventListener('change', function () {
+      label.textContent = input.files && input.files[0] ? '📎 ' + input.files[0].name : 'Ajouter une photo (facultatif)';
+    });
+  })();
+</script>
+</body>
+</html>

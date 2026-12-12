@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Fournil de Louise · Boulangerie artisanale à Osny</title>
+<meta name="description" content="Boulangerie pâtisserie artisanale à Osny : pains au levain, viennoiseries pur beurre et pâtisseries maison. Commandez en ligne et retirez en boutique.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f8f1e4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Le Fournil de Louise · Boulangerie artisanale à Osny">
+<meta property="og:description" content="Exemple de site pour boulangerie, réalisé par Site par Mathieu.">
+<meta property="og:image" content="https://images.pexels.com/photos/34819157/pexels-photo-34819157.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%23c26a2b'/%3E%3Cpath d='M14 38c0-10 8-18 18-18s18 8 18 18c0 3-2 5-5 5H19c-3 0-5-2-5-5z' fill='%23f8f1e4'/%3E%3Cpath d='M25 26l3 8M32 24v9M39 26l-3 8' stroke='%23c26a2b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Caveat:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  :root {
+    --cream: #f8f1e4;
+    --flour: #fffaf1;
+    --wheat: #ecd3a8;
+    --crust: #c26a2b;
+    --crust-2: #a9561d;
+    --brown: #3b2416;
+    --brown-2: #5a3a26;
+    --muted: #7d6553;
+    --sage: #6f7f55;
+    --line: rgba(59,36,22,.13);
+    --radius: 24px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--brown); font: 400 17px/1.65 "Nunito Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+  .serif { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; }
+  .serif em { font-style: italic; color: var(--crust); }
+  .hand { font: 600 26px/1 "Caveat", cursive; color: var(--crust); }
+  .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 28px; border-radius: 99px; font: 800 16px/1 "Nunito Sans", sans-serif; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .2s, background .2s, color .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--crust { background: var(--crust); color: #fff; }
+  .btn--crust:hover { background: var(--crust-2); }
+  .btn--cream { background: var(--flour); color: var(--brown); }
+  .btn--outline { border-color: var(--brown); color: var(--brown); }
+  .btn--outline:hover { background: var(--brown); color: var(--flour); }
+
+  /* En-tête */
+  .header { position: sticky; top: 0; z-index: 50; background: rgba(248,241,228,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  .header.is-scrolled { border-color: var(--line); }
+  .header__in { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 20px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; white-space: nowrap; }
+  .logo__mark { width: 48px; height: 48px; border-radius: 50%; background: var(--crust); display: grid; place-items: center; }
+  .logo__mark svg { width: 30px; height: 30px; }
+  .logo__name { font: 400 25px/1 "DM Serif Display", serif; }
+  .logo__name small { display: block; font: 700 11px/1.2 "Nunito Sans", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
+  .nav { display: flex; gap: 30px; }
+  .nav a { text-decoration: none; font-weight: 700; font-size: 15.5px; color: var(--brown-2); transition: color .2s; }
+  .nav a:hover { color: var(--crust); }
+  .header__right { display: flex; align-items: center; gap: 12px; }
+  .open-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 99px; background: var(--flour); border: 1px solid var(--line); white-space: nowrap; }
+  .open-pill i { width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; }
+  .open-pill.is-open i { background: #22a35a; box-shadow: 0 0 0 4px rgba(34,163,90,.15); }
+  .header .btn { min-height: 46px; padding: 0 22px; font-size: 15px; }
+  .burger { display: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--flour); cursor: pointer; color: var(--brown); }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 18px; height: 2px; background: currentColor; margin: auto; position: relative; transition: .3s; border-radius: 2px; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+  .burger span::before { top: -6px; } .burger span::after { top: 6px; }
+  .menu-open .burger span { background: transparent; }
+  .menu-open .burger span::before { top: 0; transform: rotate(45deg); }
+  .menu-open .burger span::after { top: 0; transform: rotate(-45deg); }
+
+  /* Héros */
+  .hero { padding: 30px 0 0; }
+  .hero__grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 50px; align-items: center; }
+  .hero h1 { font-size: clamp(50px, 7vw, 100px); margin: 14px 0 24px; }
+  .hero p { font-size: 19px; color: var(--muted); max-width: 500px; margin: 0 0 34px; }
+  .hero__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero__note { display: flex; align-items: center; gap: 14px; margin-top: 36px; }
+  .hero__note .faces { display: flex; }
+  .hero__note .faces span { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--cream); margin-left: -10px; display: grid; place-items: center; font: 800 14px "Nunito Sans", sans-serif; color: #fff; }
+  .hero__note .faces span:first-child { margin-left: 0; }
+  .hero__note small { color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+  .hero__note b { color: var(--brown); }
+  .hero__media { position: relative; }
+  .hero__img { border-radius: 40px 40px 200px 40px; overflow: hidden; aspect-ratio: 1 / 1.05; }
+  .hero__img img { width: 100%; height: 100%; object-fit: cover; animation: rise 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { transform: scale(1.07); } to { transform: none; } }
+  .sticker { position: absolute; left: -30px; bottom: 50px; background: var(--flour); border-radius: 20px; padding: 16px 20px; box-shadow: 0 24px 50px rgba(59,36,22,.18); display: flex; align-items: center; gap: 14px; transform: rotate(-4deg); }
+  .sticker img { width: 60px; height: 60px; border-radius: 14px; object-fit: cover; }
+  .sticker b { display: block; font: 400 22px/1.1 "DM Serif Display", serif; }
+  .sticker small { color: var(--muted); font-size: 14px; }
+  .badge-round { position: absolute; right: 22px; top: -18px; width: 124px; height: 124px; border-radius: 50%; background: var(--crust); color: #fff; display: grid; place-items: center; text-align: center; font: 600 24px/1 "Caveat", cursive; transform: rotate(8deg); box-shadow: 0 18px 36px rgba(194,106,43,.35); }
+
+  /* Bande */
+  .strip { margin-top: 90px; background: var(--brown); color: var(--wheat); overflow: hidden; padding: 22px 0; }
+  .strip__track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+  .strip span { font: 400 28px/1 "DM Serif Display", serif; padding: 0 28px; white-space: nowrap; display: flex; align-items: center; gap: 56px; }
+  .strip span::after { content: "✳"; color: var(--crust); font-size: 20px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .strip__track { animation: none; } }
+
+  section { scroll-margin-top: 86px; }
+  .section { padding: 120px 0; }
+  .head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+  .head h2 { font-size: clamp(42px, 5.4vw, 72px); margin: 10px 0 16px; }
+  .head p { color: var(--muted); margin: 0; font-size: 18px; }
+
+  /* Produits */
+  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .prod { background: var(--flour); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); transition: transform .35s, box-shadow .35s; }
+  .prod:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 30px 50px rgba(59,36,22,.12); }
+  .prod__img { aspect-ratio: 4 / 3.2; overflow: hidden; position: relative; }
+  .prod__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .prod:hover .prod__img img { transform: scale(1.06); }
+  .prod__tag { position: absolute; left: 16px; top: 16px; background: var(--flour); padding: 6px 12px; border-radius: 99px; font: 800 12.5px/1 "Nunito Sans", sans-serif; letter-spacing: .04em; }
+  .prod__body { padding: 24px 26px 26px; }
+  .prod h3 { font: 400 30px/1.05 "DM Serif Display", serif; margin: 0 0 14px; }
+  .prod ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .prod li { display: flex; align-items: baseline; gap: 10px; font-size: 16px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .prod li:last-child { border-bottom: 0; }
+  .prod li span { flex: 1; }
+  .prod li b { font-weight: 800; white-space: nowrap; }
+
+  /* Savoir-faire */
+  .craft { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .craft__imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .craft__imgs img { width: 100%; border-radius: var(--radius); object-fit: cover; }
+  .craft__imgs img:first-child { grid-column: span 2; aspect-ratio: 16 / 10; }
+  .craft__imgs img:not(:first-child) { aspect-ratio: 1; }
+  .craft h2 { font-size: clamp(40px, 4.8vw, 64px); margin: 10px 0 22px; }
+  .craft p { color: var(--muted); margin: 0 0 18px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+  .fact { background: var(--flour); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .fact b { display: block; font: 400 36px/1 "DM Serif Display", serif; color: var(--crust); }
+  .fact span { font-size: 14.5px; color: var(--muted); line-height: 1.35; display: block; margin-top: 6px; }
+
+  /* Commande */
+  .order { background: var(--brown); color: var(--cream); border-radius: 40px; padding: clamp(30px, 6vw, 80px); display: grid; grid-template-columns: .85fr 1.15fr; gap: 60px; align-items: start; }
+  .order h2 { font-size: clamp(40px, 4.8vw, 64px); margin: 10px 0 20px; color: var(--flour); }
+  .order h2 em { color: var(--wheat); }
+  .order p { color: #d9c7b3; margin: 0 0 22px; }
+  .order .hand { color: var(--wheat); }
+  .order__steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+  .order__steps li { display: flex; gap: 14px; align-items: center; color: #ecdcc9; }
+  .order__steps b { width: 34px; height: 34px; border-radius: 50%; background: rgba(236,211,168,.15); color: var(--wheat); display: grid; place-items: center; font-weight: 800; flex: none; }
+  .cart { background: var(--flour); color: var(--brown); border-radius: 28px; padding: 26px; }
+  .line { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .line img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; }
+  .line b { display: block; font-weight: 800; font-size: 16px; line-height: 1.25; }
+  .line small { color: var(--muted); }
+  .qty { display: flex; align-items: center; gap: 4px; background: var(--cream); border-radius: 99px; padding: 4px; }
+  .qty button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--flour); color: var(--brown); font: 800 18px/1 "Nunito Sans", sans-serif; cursor: pointer; box-shadow: 0 1px 2px rgba(59,36,22,.12); }
+  .qty button:hover { background: var(--crust); color: #fff; }
+  .qty output { min-width: 24px; text-align: center; font-weight: 800; }
+  .cart__foot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; align-items: end; }
+  .cart__foot label { font-size: 13.5px; font-weight: 700; color: var(--muted); display: grid; gap: 6px; }
+  .cart__foot select { font: 700 15px/1.3 "Nunito Sans", sans-serif; color: var(--brown); background: var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%233b2416' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; border: 0; border-radius: 14px; padding: 13px 34px 13px 14px; -webkit-appearance: none; appearance: none; width: 100%; }
+  .total { text-align: right; }
+  .total small { display: block; color: var(--muted); font-size: 13.5px; font-weight: 700; }
+  .total b { font: 400 40px/1 "DM Serif Display", serif; }
+  .cart .btn { width: 100%; margin-top: 18px; }
+  .cart .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+  /* Événements */
+  .events { display: grid; grid-template-columns: 1.1fr .9fr; border-radius: 40px; overflow: hidden; background: var(--wheat); }
+  .events__img img { width: 100%; height: 100%; object-fit: cover; min-height: 420px; }
+  .events__txt { padding: clamp(30px, 5vw, 64px); align-self: center; }
+  .events h2 { font-size: clamp(36px, 4.2vw, 56px); margin: 10px 0 18px; }
+  .events p { color: var(--brown-2); margin: 0 0 22px; }
+  .events ul { list-style: none; padding: 0; margin: 0 0 30px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .events li { background: var(--flour); padding: 8px 14px; border-radius: 99px; font-weight: 700; font-size: 14.5px; }
+
+  /* Avis */
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .rv { background: var(--flour); border-radius: var(--radius); padding: 30px; border: 1px solid var(--line); position: relative; }
+  .rv::before { content: "“"; position: absolute; right: 24px; top: 6px; font: 400 90px/1 "DM Serif Display", serif; color: var(--wheat); }
+  .rv .stars { color: var(--crust); letter-spacing: 3px; margin-bottom: 14px; }
+  .rv p { margin: 0 0 20px; font-size: 16.5px; }
+  .rv b { font-weight: 800; }
+  .rv small { color: var(--muted); display: block; }
+  .fict { text-align: center; color: #a08a78; font-size: 13px; margin-top: 20px; }
+
+  /* Infos */
+  .visit { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .visit__card { background: var(--flour); border-radius: var(--radius); padding: 36px; border: 1px solid var(--line); }
+  .visit__card h3 { font: 400 36px/1.05 "DM Serif Display", serif; margin: 6px 0 20px; }
+  .hours div { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .hours div:last-child { border-bottom: 0; }
+  .hours div.today { color: var(--crust); font-weight: 800; }
+  .visit__line { display: flex; align-items: center; gap: 14px; padding: 12px 0; text-decoration: none; }
+  .visit__line .ic { width: 46px; height: 46px; padding: 12px; border-radius: 50%; background: var(--cream); color: var(--crust); }
+  .visit__line small { display: block; color: var(--muted); font-size: 13.5px; }
+  .visit__line b { font-weight: 800; font-size: 17px; }
+  .map { margin-top: 18px; border-radius: 18px; overflow: hidden; height: 220px; }
+  .map iframe { width: 100%; height: 100%; border: 0; filter: sepia(.3) saturate(.9); }
+
+  .footer { background: var(--brown); color: #cdb9a4; padding: 70px 0 28px; margin-top: 40px; }
+  .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+  .footer .logo__name { color: var(--flour); }
+  .footer .logo__name small { color: #b39b84; }
+  .footer h5 { color: var(--flour); font: 400 22px/1 "DM Serif Display", serif; margin: 4px 0 16px; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: 15.5px; }
+  .footer a { text-decoration: none; }
+  .footer a:hover { color: #fff; }
+  .footer__bottom { margin-top: 50px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 14px; }
+
+  .mobile-bar { display: none; }
+
+  @media (max-width: 1040px) {
+    .nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - 72px); height: calc(100dvh - 72px); background: var(--cream); flex-direction: column; gap: 22px; padding: 40px 24px; border-top: 1px solid var(--line); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+    .menu-open { overflow: hidden; }
+    .menu-open .nav { opacity: 1; visibility: visible; }
+    .nav a { font: 400 40px/1.1 "DM Serif Display", serif; color: var(--brown); }
+    .burger { display: block; }
+    .header .btn { display: none; }
+    .hero__grid, .craft, .order, .events, .visit { grid-template-columns: 1fr; }
+    .hero__media { max-width: 600px; }
+    .products, .reviews { grid-template-columns: 1fr 1fr; }
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 16px; padding-bottom: 78px; }
+    .header__in { height: 72px; }
+    .logo__name { font-size: 21px; }
+    .logo__mark { width: 42px; height: 42px; }
+    .open-pill { display: none; }
+    .hero__btns .btn { flex: 1 1 100%; }
+    .sticker { left: 10px; bottom: 18px; padding: 12px 14px; }
+    .sticker img { width: 48px; height: 48px; }
+    .badge-round { width: 100px; height: 100px; font-size: 20px; right: 10px; }
+    .strip { margin-top: 60px; }
+    .strip span { font-size: 22px; }
+    .section { padding: 84px 0; }
+    .products, .reviews, .facts, .footer__grid { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .fact { padding: 14px 12px; }
+    .fact b { font-size: 28px; }
+    .fact span { font-size: 13px; }
+    .order { border-radius: 28px; }
+    .cart { padding: 18px; }
+    .line { grid-template-columns: 48px 1fr auto; gap: 10px; }
+    .line img { width: 48px; height: 48px; }
+    .line b { font-size: 15px; }
+    .cart__foot { grid-template-columns: 1fr; }
+    .total { text-align: left; }
+    .events { border-radius: 28px; }
+    .events__img img { min-height: 260px; }
+    .visit__card { padding: 26px 22px; }
+    .mobile-bar { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(248,241,228,.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+    .mobile-bar .btn { min-height: 52px; padding: 0 10px; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bread" viewBox="0 0 32 32"><path d="M5 19c0-6 5-10.5 11-10.5S27 13 27 19c0 1.8-1.2 3-3 3H8c-1.8 0-3-1.2-3-3z" fill="#f8f1e4"/><path d="M12 12.5l1.8 4.6M16 11.5v5M20 12.5l-1.8 4.6" stroke="#c26a2b" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.2 3.5h3.6l1.8 4.6-2.3 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2.3 4.6 1.8v3.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.2 5.6a2 2 0 0 1 2-2.1z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.4a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+</svg>
+
+<div class="demo-ribbon"><span class="dot"></span>Site de démonstration · entreprise fictive. Réalisé par <a href="https://siteparmathieu.com" target="_blank" rel="noopener">Site par Mathieu</a> · <a href="../">Voir d'autres exemples</a></div>
+
+<header class="header" data-header>
+  <div class="wrap header__in">
+    <a href="#top" class="logo" aria-label="Le Fournil de Louise, accueil">
+      <span class="logo__mark"><svg><use href="#i-bread"/></svg></span>
+      <span class="logo__name">Le Fournil de Louise<small>Boulangerie · Pâtisserie</small></span>
+    </a>
+    <nav class="nav" data-menu aria-label="Navigation principale">
+      <a href="#produits">Nos produits</a>
+      <a href="#savoir-faire">Savoir-faire</a>
+      <a href="#commander">Commander</a>
+      <a href="#infos">Horaires</a>
+    </nav>
+    <div class="header__right">
+      <span class="open-pill" data-open-pill><i></i><span>Horaires</span></span>
+      <a class="btn btn--crust" href="#commander">Commander</a>
+      <button class="burger" type="button" data-menu-toggle aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="hand" data-reveal>Cuit ce matin, à Osny ♡</span>
+        <h1 class="serif" data-reveal style="--d:.08s">Le bon pain, <em>comme avant.</em></h1>
+        <p data-reveal style="--d:.16s">Pains au levain naturel, viennoiseries pur beurre et pâtisseries maison, façonnés à la main chaque nuit dans notre fournil depuis 1998.</p>
+        <div class="hero__btns" data-reveal style="--d:.24s">
+          <a class="btn btn--crust" href="#commander">Commander &amp; retirer</a>
+          <a class="btn btn--outline" href="#produits">Voir nos produits</a>
+        </div>
+        <div class="hero__note" data-reveal style="--d:.32s">
+          <div class="faces"><span style="background:#c26a2b">M</span><span style="background:#6f7f55">L</span><span style="background:#5a3a26">A</span></div>
+          <small><b>4,8/5 · 530 avis</b><br>« La meilleure tradition du coin ! »</small>
+        </div>
+      </div>
+      <div class="hero__media" data-reveal style="--d:.12s">
+        <div class="hero__img"><img src="https://images.pexels.com/photos/34819157/pexels-photo-34819157.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Pains artisanaux disposés sur des étagères" width="1300" height="1365" fetchpriority="high"></div>
+        <div class="badge-round">Levain<br>naturel</div>
+        <div class="sticker"><img src="https://images.pexels.com/photos/14565937/pexels-photo-14565937.jpeg?auto=compress&cs=tinysrgb&w=200" alt="" loading="lazy"><div><b>Croissant pur beurre</b><small>Élu meilleur du Val-d'Oise*</small></div></div>
+      </div>
+    </div>
+    <div class="strip" aria-hidden="true">
+      <div class="strip__track">
+        <span>Baguette tradition</span><span>Pain au levain</span><span>Croissant pur beurre</span><span>Éclair au chocolat</span><span>Tarte de saison</span><span>Fougasse</span>
+        <span>Baguette tradition</span><span>Pain au levain</span><span>Croissant pur beurre</span><span>Éclair au chocolat</span><span>Tarte de saison</span><span>Fougasse</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="produits">
+    <div class="wrap">
+      <div class="head">
+        <span class="hand">Tous les jours</span>
+        <h2 class="serif">Nos <em>incontournables.</em></h2>
+        <p>Tout est fabriqué sur place, avec des farines françaises de meunier et du beurre AOP.</p>
+      </div>
+      <div class="products">
+        <article class="prod" data-reveal>
+          <div class="prod__img"><img src="https://images.pexels.com/photos/30846567/pexels-photo-30846567.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Assortiment de pains" loading="lazy"><span class="prod__tag">🌾 Les pains</span></div>
+          <div class="prod__body"><h3>Les pains</h3><ul><li><span>Baguette tradition</span><b>1,30&nbsp;€</b></li><li><span>Pain de campagne au levain</span><b>3,90&nbsp;€</b></li><li><span>Pain aux céréales</span><b>4,20&nbsp;€</b></li><li><span>Fougasse olives &amp; thym</span><b>3,50&nbsp;€</b></li></ul></div>
+        </article>
+        <article class="prod" data-reveal style="--d:.08s">
+          <div class="prod__img"><img src="https://images.pexels.com/photos/12660003/pexels-photo-12660003.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Croissants en vitrine" loading="lazy"><span class="prod__tag">🥐 Viennoiseries</span></div>
+          <div class="prod__body"><h3>Viennoiseries</h3><ul><li><span>Croissant pur beurre</span><b>1,20&nbsp;€</b></li><li><span>Pain au chocolat</span><b>1,30&nbsp;€</b></li><li><span>Chausson aux pommes</span><b>1,90&nbsp;€</b></li><li><span>Brioche feuilletée</span><b>2,40&nbsp;€</b></li></ul></div>
+        </article>
+        <article class="prod" data-reveal style="--d:.16s">
+          <div class="prod__img"><img src="https://images.pexels.com/photos/564883/pexels-photo-564883.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vitrine de pâtisseries" loading="lazy"><span class="prod__tag">🍰 Pâtisseries</span></div>
+          <div class="prod__body"><h3>Pâtisseries</h3><ul><li><span>Éclair chocolat ou café</span><b>3,20&nbsp;€</b></li><li><span>Tarte aux fruits de saison</span><b>4,50&nbsp;€</b></li><li><span>Paris-Brest</span><b>4,80&nbsp;€</b></li><li><span>Flan pâtissier vanille</span><b>3,20&nbsp;€</b></li></ul></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="savoir-faire" style="padding-top:0">
+    <div class="wrap craft">
+      <div class="craft__imgs" data-reveal>
+        <img src="https://images.pexels.com/photos/1619576/pexels-photo-1619576.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Boulanger préparant la pâte" loading="lazy">
+        <img src="https://images.pexels.com/photos/7966378/pexels-photo-7966378.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Découpe de la pâte à pain" loading="lazy">
+        <img src="https://images.pexels.com/photos/30926134/pexels-photo-30926134.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Pains au chocolat dorés" loading="lazy">
+      </div>
+      <div data-reveal style="--d:.1s">
+        <span class="hand">Notre savoir-faire</span>
+        <h2 class="serif">Du temps, de la farine <em>et beaucoup d'amour.</em></h2>
+        <p>Chaque nuit à 3h, Louise et son équipe allument le four. Notre pain au levain fermente lentement pendant 24 heures : c'est ce qui lui donne sa croûte craquante et son goût unique.</p>
+        <p>Pas d'additifs, pas de pâte surgelée : uniquement des farines Label Rouge, du sel de Guérande et du beurre de baratte.</p>
+        <div class="facts">
+          <div class="fact"><b>24 h</b><span>de fermentation lente</span></div>
+          <div class="fact"><b>1998</b><span>ouverture du fournil</span></div>
+          <div class="fact"><b>100&nbsp;%</b><span>fait maison</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="commander" style="padding-top:0">
+    <div class="wrap">
+      <div class="order" data-reveal>
+        <div>
+          <span class="hand">Click &amp; collect</span>
+          <h2 class="serif">Commandez, <em>on vous le met de côté.</em></h2>
+          <p>Fini la file d'attente du dimanche : réservez vos pains et viennoiseries en ligne, ils vous attendent au comptoir, encore tièdes.</p>
+          <ul class="order__steps">
+            <li><b>1</b>Choisissez vos produits</li>
+            <li><b>2</b>Indiquez l'heure de retrait</li>
+            <li><b>3</b>Récupérez votre sac au comptoir</li>
+          </ul>
+        </div>
+        <div class="cart" data-cart>
+          <div class="line" data-price="1.30"><img src="https://images.pexels.com/photos/34819157/pexels-photo-34819157.jpeg?auto=compress&cs=tinysrgb&w=150" alt="" loading="lazy"><div><b>Baguette tradition</b><small>1,30 €</small></div><div class="qty"><button type="button" data-minus aria-label="Retirer">−</button><output>2</output><button type="button" data-plus aria-label="Ajouter">+</button></div></div>
+          <div class="line" data-price="1.20"><img src="https://images.pexels.com/photos/14565937/pexels-photo-14565937.jpeg?auto=compress&cs=tinysrgb&w=150" alt="" loading="lazy"><div><b>Croissant pur beurre</b><small>1,20 €</small></div><div class="qty"><button type="button" data-minus aria-label="Retirer">−</button><output>4</output><button type="button" data-plus aria-label="Ajouter">+</button></div></div>
+          <div class="line" data-price="1.30"><img src="https://images.pexels.com/photos/30926134/pexels-photo-30926134.jpeg?auto=compress&cs=tinysrgb&w=150" alt="" loading="lazy"><div><b>Pain au chocolat</b><small>1,30 €</small></div><div class="qty"><button type="button" data-minus aria-label="Retirer">−</button><output>2</output><button type="button" data-plus aria-label="Ajouter">+</button></div></div>
+          <div class="line" data-price="3.90"><img src="https://images.pexels.com/photos/31695916/pexels-photo-31695916.jpeg?auto=compress&cs=tinysrgb&w=150" alt="" loading="lazy"><div><b>Pain de campagne au levain</b><small>3,90 €</small></div><div class="qty"><button type="button" data-minus aria-label="Retirer">−</button><output>0</output><button type="button" data-plus aria-label="Ajouter">+</button></div></div>
+          <div class="line" data-price="4.80"><img src="https://images.pexels.com/photos/564883/pexels-photo-564883.jpeg?auto=compress&cs=tinysrgb&w=150" alt="" loading="lazy"><div><b>Paris-Brest</b><small>4,80 €</small></div><div class="qty"><button type="button" data-minus aria-label="Retirer">−</button><output>0</output><button type="button" data-plus aria-label="Ajouter">+</button></div></div>
+          <div class="cart__foot">
+            <label>Retrait
+              <select aria-label="Heure de retrait"><option>Demain · 7h – 8h</option><option selected>Demain · 8h – 9h</option><option>Demain · 9h – 10h</option><option>Demain · 11h – 12h</option><option>Demain · 17h – 18h</option></select>
+            </label>
+            <div class="total"><small>Total</small><b data-total>12,00 €</b></div>
+          </div>
+          <button class="btn btn--crust" type="button" data-order><svg class="ic"><use href="#i-bag"/></svg>Valider ma commande</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="events" data-reveal>
+        <div class="events__img"><img src="https://images.pexels.com/photos/33650407/pexels-photo-33650407.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Boulanger souriant tenant un plateau de croissants" loading="lazy"></div>
+        <div class="events__txt">
+          <span class="hand" style="color:#a9561d">Sur commande</span>
+          <h2 class="serif">Pour vos fêtes <em>et vos événements.</em></h2>
+          <p>Anniversaire, baptême, réunion de bureau ou repas de famille : on prépare tout, à partager. Commande 48&nbsp;h à l'avance.</p>
+          <ul><li>Gâteaux d'anniversaire</li><li>Pièces montées</li><li>Plateaux de mini-viennoiseries</li><li>Pains surprise</li><li>Bûches &amp; galettes</li></ul>
+          <a class="btn btn--outline" href="tel:+33199006208"><svg class="ic"><use href="#i-phone"/></svg>Passer commande</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="hand">Ils en parlent</span>
+        <h2 class="serif">Les habitués <em>ont la parole.</em></h2>
+      </div>
+      <div class="reviews">
+        <article class="rv" data-reveal><div class="stars">★★★★★</div><p>« Une vraie boulangerie comme on n'en fait plus. La tradition est croustillante à souhait et les croissants… je n'ai pas de mots. »</p><b>Martine</b><small>Cliente depuis 15 ans</small></article>
+        <article class="rv" data-reveal style="--d:.08s"><div class="stars">★★★★★</div><p>« Je commande le dimanche en ligne et je récupère mon sac sans faire la queue. Génial avec les enfants&nbsp;! »</p><b>Lucas</b><small>Osny</small></article>
+        <article class="rv" data-reveal style="--d:.16s"><div class="stars">★★★★★</div><p>« Gâteau d'anniversaire magnifique et délicieux pour les 40 ans de ma femme. Tout le monde a demandé l'adresse. »</p><b>Antoine</b><small>Cergy</small></article>
+      </div>
+      <p class="fict">Avis et distinction fictifs, rédigés pour ce site de démonstration.</p>
+    </div>
+  </section>
+
+  <section class="section" id="infos" style="padding-top:0">
+    <div class="wrap visit">
+      <div class="visit__card" data-reveal>
+        <span class="hand">Venez nous voir</span>
+        <h3>Horaires d'ouverture</h3>
+        <div class="hours" data-hours>
+          <div data-day="1"><span>Lundi</span><span>6h45 – 20h</span></div>
+          <div data-day="2"><span>Mardi</span><span>6h45 – 20h</span></div>
+          <div data-day="3"><span>Mercredi</span><span>Fermé</span></div>
+          <div data-day="4"><span>Jeudi</span><span>6h45 – 20h</span></div>
+          <div data-day="5"><span>Vendredi</span><span>6h45 – 20h</span></div>
+          <div data-day="6"><span>Samedi</span><span>6h45 – 20h</span></div>
+          <div data-day="0"><span>Dimanche</span><span>7h – 13h30</span></div>
+        </div>
+      </div>
+      <div class="visit__card" data-reveal style="--d:.08s">
+        <span class="hand">Nous trouver</span>
+        <h3>Au cœur d'Osny</h3>
+        <a class="visit__line" href="tel:+33199006208"><svg class="ic"><use href="#i-phone"/></svg><span><small>Téléphone</small><b>01 99 00 62 08</b></span></a>
+        <div class="visit__line"><svg class="ic"><use href="#i-pin"/></svg><span><small>Adresse</small><b>Centre-ville, 95520 Osny</b></span></div>
+        <div class="map"><iframe title="Carte d'Osny" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Osny%2095520&z=14&output=embed"></iframe></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo__mark"><svg><use href="#i-bread"/></svg></span><span class="logo__name">Le Fournil de Louise<small>Boulangerie · Pâtisserie</small></span></a>
+        <p style="max-width:330px;margin:18px 0 0;font-size:15.5px">Boulangerie pâtisserie artisanale à Osny. Pains au levain, viennoiseries pur beurre et gâteaux sur commande.</p>
+      </div>
+      <div><h5>La boutique</h5><ul><li><a href="#produits">Nos produits</a></li><li><a href="#commander">Click &amp; collect</a></li><li><a href="#savoir-faire">Notre histoire</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="tel:+33199006208">01 99 00 62 08</a></li><li>Fermé le mercredi</li><li><a href="#" data-demo="social">Instagram</a></li></ul></div>
+    </div>
+    <div class="footer__bottom"><span>© <span data-year>2026</span> Le Fournil de Louise · Entreprise fictive</span><span>Site de démonstration réalisé par <a href="https://siteparmathieu.com" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Site par Mathieu</a> · Photos Pexels</span></div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn--outline" href="tel:+33199006208"><svg class="ic"><use href="#i-phone"/></svg>Appeler</a>
+  <a class="btn btn--crust" href="#commander"><svg class="ic"><use href="#i-bag"/></svg>Commander</a>
+</div>
+
+<script src="../assets/demo.js"></script>
+<script>
+  /* Horaires : jour actuel + ouvert / fermé */
+  (function () {
+    var HOURS = { 0: [[420, 810]], 1: [[405, 1200]], 2: [[405, 1200]], 3: [], 4: [[405, 1200]], 5: [[405, 1200]], 6: [[405, 1200]] };
+    var now = new Date(), day = now.getDay(), min = now.getHours() * 60 + now.getMinutes();
+    var row = document.querySelector('[data-hours] [data-day="' + day + '"]');
+    if (row) row.classList.add('today');
+    var open = (HOURS[day] || []).some(function (r) { return min >= r[0] && min < r[1]; });
+    var pill = document.querySelector('[data-open-pill]');
+    if (pill) {
+      pill.classList.toggle('is-open', open);
+      var close = open ? HOURS[day][0][1] : null;
+      pill.querySelector('span').textContent = open ? 'Ouvert jusqu\'à ' + Math.floor(close / 60) + 'h' + (close % 60 ? close % 60 : '') : 'Fermé en ce moment';
+    }
+  })();
+
+  /* Panier click & collect (démo) */
+  (function () {
+    var cart = document.querySelector('[data-cart]');
+    var totalEl = cart.querySelector('[data-total]');
+    var orderBtn = cart.querySelector('[data-order]');
+    function refresh() {
+      var total = 0;
+      cart.querySelectorAll('.line').forEach(function (l) {
+        total += parseFloat(l.getAttribute('data-price')) * parseInt(l.querySelector('output').textContent, 10);
+      });
+      totalEl.textContent = total.toFixed(2).replace('.', ',') + ' €';
+      orderBtn.disabled = total === 0;
+    }
+    cart.addEventListener('click', function (e) {
+      var plus = e.target.closest('[data-plus]'), minus = e.target.closest('[data-minus]');
+      if (!plus && !minus) return;
+      var out = e.target.closest('.qty').querySelector('output');
+      var n = parseInt(out.textContent, 10) + (plus ? 1 : -1);
+      out.textContent = Math.max(0, Math.min(30, n));
+      refresh();
+    });
+    orderBtn.addEventListener('click', function () { if (window.openDemo) window.openDemo('order'); });
+    refresh();
+  })();
+</script>
+</body>
+</html>

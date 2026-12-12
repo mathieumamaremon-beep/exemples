@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garage Lemaire · Mécanique toutes marques à Pontoise</title>
+<meta name="description" content="Garage indépendant à Pontoise : entretien, freinage, pneus, diagnostic et climatisation toutes marques. Devis gratuit, rendez-vous sous 48 h.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1113">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Garage Lemaire · Mécanique toutes marques à Pontoise">
+<meta property="og:description" content="Exemple de site pour garagiste, réalisé par Site par Mathieu.">
+<meta property="og:image" content="https://images.pexels.com/photos/3807329/pexels-photo-3807329.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffb81c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%230f1113'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  :root {
+    --bg: #0f1113;
+    --panel: #171a1e;
+    --panel-2: #1d2126;
+    --line: rgba(255,255,255,.09);
+    --text: #f3f2ee;
+    --muted: #a6aab0;
+    --accent: #ffb81c;
+    --accent-2: #ffcc4d;
+    --ink: #17130a;
+    --light: #f4f2ec;
+    --light-line: #e2ded3;
+    --dark-text: #16181b;
+    --radius: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 "Barlow", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  .ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .h-cond { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .01em; line-height: .95; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 14px/1.3 "Barlow Condensed", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--accent); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 10px; font: 700 18px/1 "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .2s, background .2s, border-color .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--accent { background: var(--accent); color: var(--ink); }
+  .btn--accent:hover { background: var(--accent-2); }
+  .btn--ghost { border-color: rgba(255,255,255,.35); color: #fff; }
+  .btn--ghost:hover { border-color: #fff; }
+
+  /* En-tête */
+  .header { position: sticky; top: 0; z-index: 50; background: rgba(15,17,19,.82); backdrop-filter: saturate(150%) blur(12px); -webkit-backdrop-filter: saturate(150%) blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  .header.is-scrolled { border-color: var(--line); }
+  .header__in { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 74px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo__mark { width: 42px; height: 42px; border-radius: 10px; background: var(--accent); color: var(--ink); display: grid; place-items: center; transform: skewX(-8deg); }
+  .logo__mark .ic { transform: skewX(8deg); stroke-width: 2.2; }
+  .logo__name { font: 800 25px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+  .logo__name small { display: block; font: 600 11.5px/1.2 "Barlow", sans-serif; letter-spacing: .16em; color: var(--muted); margin-top: 4px; }
+  .nav { display: flex; align-items: center; gap: 30px; }
+  .nav a { text-decoration: none; font-weight: 600; font-size: 16px; color: #d9dadc; transition: color .2s; }
+  .nav a:hover { color: var(--accent); }
+  .header__cta { display: flex; align-items: center; gap: 14px; }
+  .header__tel { display: flex; align-items: center; gap: 8px; text-decoration: none; font: 700 19px/1 "Barlow Condensed", sans-serif; letter-spacing: .04em; }
+  .header__tel .ic { color: var(--accent); width: 20px; height: 20px; }
+  .header .btn { min-height: 44px; padding: 0 18px; font-size: 16px; }
+  .burger { display: none; width: 46px; height: 46px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: #fff; cursor: pointer; }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 20px; height: 2px; background: currentColor; margin: auto; position: relative; transition: .3s; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+  .burger span::before { top: -6px; } .burger span::after { top: 6px; }
+  .menu-open .burger span { background: transparent; }
+  .menu-open .burger span::before { top: 0; transform: rotate(45deg); }
+  .menu-open .burger span::after { top: 0; transform: rotate(-45deg); }
+
+  /* Héros */
+  .hero { position: relative; min-height: min(86vh, 820px); display: flex; align-items: center; overflow: hidden; isolation: isolate; }
+  .hero__bg { position: absolute; inset: 0; z-index: -2; background: #222 url("https://images.pexels.com/photos/3807329/pexels-photo-3807329.jpeg?auto=compress&cs=tinysrgb&w=1900") center 35% / cover no-repeat; transform: scale(1.04); animation: heroZoom 18s ease-out forwards; }
+  @keyframes heroZoom { to { transform: scale(1); } }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10,11,13,.94) 0%, rgba(10,11,13,.82) 38%, rgba(10,11,13,.25) 75%, rgba(10,11,13,.1) 100%), linear-gradient(0deg, rgba(15,17,19,1) 0%, rgba(15,17,19,0) 30%); }
+  .hero__in { padding: 90px 0 120px; max-width: 660px; }
+  .hero h1 { font-size: clamp(54px, 8vw, 104px); margin: 22px 0 22px; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lead { font-size: clamp(18px, 2vw, 21px); color: #d3d5d8; margin: 0 0 34px; max-width: 540px; }
+  .hero__btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero__proof { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 40px; color: #cfd1d4; font-weight: 500; font-size: 16px; }
+  .hero__proof div { display: flex; align-items: center; gap: 10px; }
+  .stars { display: inline-flex; gap: 2px; color: var(--accent); }
+  .stars svg { width: 17px; height: 17px; fill: currentColor; }
+  .hero__proof .ic { color: var(--accent); }
+
+  /* Bandeau de confiance */
+  .trust { position: relative; z-index: 2; margin-top: -64px; }
+  .trust__grid { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .trust__item { display: flex; gap: 14px; padding: 26px 24px; border-right: 1px solid var(--line); }
+  .trust__item:last-child { border-right: 0; }
+  .trust__item .ic { color: var(--accent); width: 30px; height: 30px; }
+  .trust__item strong { display: block; font: 700 19px/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+  .trust__item span { color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+  section { scroll-margin-top: 80px; }
+  .section { padding: 110px 0; }
+  .section__head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 50px; flex-wrap: wrap; }
+  .section__head h2 { font-size: clamp(40px, 5.4vw, 66px); margin: 14px 0 0; font-weight: 800; }
+  .section__head p { max-width: 430px; color: var(--muted); margin: 0; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .service { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 28px 28px; transition: transform .3s, border-color .3s, background .3s; overflow: hidden; }
+  .service:hover { transform: translateY(-4px); border-color: rgba(255,184,28,.45); background: var(--panel-2); }
+  .service__icon { width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,184,28,.12); color: var(--accent); margin-bottom: 22px; }
+  .service__icon .ic { width: 28px; height: 28px; }
+  .service h3 { font: 700 27px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; margin: 0 0 10px; letter-spacing: .02em; }
+  .service p { margin: 0 0 20px; color: var(--muted); font-size: 16px; }
+  .service__price { display: flex; align-items: baseline; gap: 8px; padding-top: 18px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 14px; }
+  .service__price b { color: #fff; font: 700 26px/1 "Barlow Condensed", sans-serif; }
+  .service__num { position: absolute; top: 18px; right: 22px; font: 800 54px/1 "Barlow Condensed", sans-serif; color: rgba(255,255,255,.04); }
+
+  /* Tarifs (section claire) */
+  .light { background: var(--light); color: var(--dark-text); }
+  .light .section__head p { color: #5d6066; }
+  .light .eyebrow { color: #b07800; }
+  .light .eyebrow::before { background: #e0a100; }
+  .pricing { display: grid; grid-template-columns: 1.25fr .9fr; gap: 40px; align-items: start; }
+  .price-list { background: #fff; border-radius: var(--radius); border: 1px solid var(--light-line); overflow: hidden; }
+  .price-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 26px; border-bottom: 1px solid var(--light-line); }
+  .price-row:last-child { border-bottom: 0; }
+  .price-row strong { display: block; font-size: 18px; font-weight: 600; }
+  .price-row small { color: #72767c; font-size: 14.5px; }
+  .price-row .p { white-space: nowrap; text-align: right; font: 700 30px/1 "Barlow Condensed", sans-serif; }
+  .price-row .p span { display: block; font: 600 11.5px/1.3 "Barlow", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #8b8f95; }
+  .price-row .p.free { color: #0f8a4f; }
+  .price-note { margin-top: 16px; font-size: 14.5px; color: #6b6f75; }
+  .promo { position: sticky; top: 100px; background: var(--bg); color: #fff; border-radius: var(--radius); padding: 36px 32px; overflow: hidden; isolation: isolate; }
+  .promo::before { content: ""; position: absolute; inset: auto -60px -80px auto; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,184,28,.35), transparent 65%); z-index: -1; }
+  .promo h3 { font-size: 42px; margin: 14px 0 14px; font-weight: 800; }
+  .promo p { color: #c3c6ca; margin: 0 0 22px; }
+  .promo ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 12px; }
+  .promo li { display: flex; gap: 12px; align-items: flex-start; }
+  .promo li .ic { color: var(--accent); width: 22px; height: 22px; margin-top: 2px; }
+
+  /* Atelier */
+  .about { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
+  .about__media { position: relative; }
+  .about__media img { border-radius: var(--radius); aspect-ratio: 4 / 4.4; object-fit: cover; width: 100%; }
+  .about__tag { position: absolute; left: -22px; bottom: 34px; background: var(--accent); color: var(--ink); padding: 18px 22px; border-radius: 12px; font: 800 44px/.9 "Barlow Condensed", sans-serif; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+  .about__tag small { display: block; font: 700 13px/1.2 "Barlow", sans-serif; letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; }
+  .about h2 { font-size: clamp(40px, 5vw, 62px); margin: 14px 0 22px; font-weight: 800; }
+  .about p { color: #c4c7cb; margin: 0 0 18px; }
+  .about__sign { font: 600 16px/1.4 "Barlow", sans-serif; color: #fff; margin-top: 26px; display: flex; align-items: center; gap: 14px; }
+  .about__sign::before { content: ""; width: 34px; height: 2px; background: var(--accent); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
+  .stat { border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; }
+  .stat b { display: block; font: 800 40px/1 "Barlow Condensed", sans-serif; color: var(--accent); }
+  .stat span { font-size: 14.5px; color: var(--muted); }
+
+  /* Galerie */
+  .gallery { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 260px 260px; gap: 14px; }
+  .gallery figure { margin: 0; border-radius: var(--radius); overflow: hidden; position: relative; }
+  .gallery figure:first-child { grid-row: span 2; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .gallery figure:hover img { transform: scale(1.05); }
+  .gallery figcaption { position: absolute; left: 14px; bottom: 14px; background: rgba(15,17,19,.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 7px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+
+  /* Étapes */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+  .step { padding: 32px 28px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); position: relative; }
+  .step::before { counter-increment: step; content: "0" counter(step); font: 800 64px/1 "Barlow Condensed", sans-serif; color: var(--accent); display: block; margin-bottom: 14px; }
+  .step h3 { font: 700 26px/1.05 "Barlow Condensed", sans-serif; text-transform: uppercase; margin: 0 0 10px; }
+  .step p { color: var(--muted); margin: 0; font-size: 16px; }
+
+  /* Avis */
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .review { background: #fff; color: var(--dark-text); border-radius: var(--radius); padding: 28px; border: 1px solid var(--light-line); display: flex; flex-direction: column; }
+  .review .stars { color: #f5a400; margin-bottom: 14px; }
+  .review p { margin: 0 0 22px; font-size: 16.5px; flex: 1; }
+  .review__who { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+  .review__who b { display: block; }
+  .review__who small { color: #7b7f85; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; }
+  .rating-box { display: flex; align-items: center; gap: 18px; background: #fff; border: 1px solid var(--light-line); padding: 16px 22px; border-radius: 14px; }
+  .rating-box b { font: 800 44px/1 "Barlow Condensed", sans-serif; }
+  .rating-box small { display: block; color: #6b6f75; font-size: 14px; }
+  .fict { margin-top: 18px; font-size: 13px; color: #8b8f95; text-align: center; }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; }
+  .form { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; }
+  .form h3 { font-size: 40px; margin: 12px 0 8px; font-weight: 800; }
+  .form > p { color: var(--muted); margin: 0 0 26px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: grid; gap: 7px; }
+  .field--full { grid-column: 1 / -1; }
+  .field label { font-size: 14px; font-weight: 600; color: #d3d5d8; }
+  .field input, .field select, .field textarea { width: 100%; font: 500 16px/1.4 "Barlow", sans-serif; color: #fff; background: var(--bg); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 14px 14px; outline: none; transition: border-color .2s, box-shadow .2s; -webkit-appearance: none; appearance: none; }
+  .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23ffb81c' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+  .field input::placeholder, .field textarea::placeholder { color: #6c7077; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,184,28,.18); }
+  .field textarea { min-height: 110px; resize: vertical; }
+  .form .btn { width: 100%; margin-top: 18px; }
+  .form__small { margin-top: 12px; font-size: 13.5px; color: #80848a; text-align: center; }
+  .info { display: grid; gap: 14px; align-content: start; }
+  .info__card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px; }
+  .info__card h4 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 700 21px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+  .info__card h4 .ic { color: var(--accent); }
+  .hours { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .hours td { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .hours td:last-child { text-align: right; color: #d6d8db; }
+  .hours tr:last-child td { border-bottom: 0; }
+  .hours tr.today td { color: var(--accent); font-weight: 700; }
+  .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); height: 230px; background: var(--panel); }
+  .map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(.9) invert(.9) contrast(.9); }
+  .big-tel { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 34px/1 "Barlow Condensed", sans-serif; color: #fff; }
+
+  /* Pied de page */
+  .footer { border-top: 1px solid var(--line); padding: 56px 0 30px; color: var(--muted); font-size: 15px; }
+  .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+  .footer h5 { color: #fff; font: 700 17px/1 "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 16px; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .footer a { text-decoration: none; }
+  .footer a:hover { color: var(--accent); }
+  .footer__bottom { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 14px; }
+
+  /* Barre d'action mobile */
+  .mobile-bar { display: none; }
+
+  @media (max-width: 1020px) {
+    .nav, .header__tel { display: none; }
+    .burger { display: block; }
+    .header .btn { display: none; }
+    .nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - 64px); height: calc(100dvh - 64px); background: var(--bg); flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 24px; padding: 44px 24px; border-top: 1px solid var(--line); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+    .menu-open { overflow: hidden; }
+    .menu-open .nav { opacity: 1; visibility: visible; }
+    .nav a { font: 800 42px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .trust__grid { grid-template-columns: 1fr 1fr; }
+    .trust__item:nth-child(2) { border-right: 0; }
+    .trust__item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .services, .reviews, .steps { grid-template-columns: 1fr 1fr; }
+    .pricing, .about, .contact { grid-template-columns: 1fr; }
+    .promo { position: relative; top: 0; }
+    .about__media { max-width: 520px; }
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 16px; padding-bottom: 76px; }
+    .header__in { height: 64px; }
+    .logo__name { font-size: 22px; }
+    .logo__mark { width: 38px; height: 38px; }
+    .hero { min-height: auto; }
+    .hero::after { background: linear-gradient(180deg, rgba(10,11,13,.55) 0%, rgba(10,11,13,.88) 55%, rgba(15,17,19,1) 100%); }
+    .hero__in { padding: 70px 0 110px; }
+    .hero__btns .btn { flex: 1 1 100%; }
+    .trust__grid, .services, .reviews, .steps, .stats, .fields, .footer__grid { grid-template-columns: 1fr; }
+    .trust__item { border-right: 0 !important; border-bottom: 1px solid var(--line); }
+    .trust__item:last-child { border-bottom: 0; }
+    .section { padding: 80px 0; }
+    .price-row { padding: 18px 18px; }
+    .price-row .p { font-size: 26px; }
+    .about__tag { left: 12px; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 160px 160px; }
+    .gallery figure:first-child { grid-column: span 2; grid-row: auto; }
+    .form { padding: 26px 20px; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .stat { padding: 14px 12px; }
+    .stat b { font-size: 26px; white-space: nowrap; }
+    .stat span { font-size: 13px; }
+    .mobile-bar { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(15,17,19,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+    .mobile-bar .btn { min-height: 52px; padding: 0 10px; font-size: 17px; white-space: nowrap; gap: 8px; }
+  }
+  @media (max-width: 360px) {
+    .logo__name small { display: none; }
+    .mobile-bar .btn { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5a2.1 2.1 0 0 0 3 3l5.9-5.9a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.6-.4-.4-2.6z"/></symbol>
+  <symbol id="i-oil" viewBox="0 0 24 24"><path d="M12 3.5s6 6.2 6 10.3a6 6 0 0 1-12 0C6 9.7 12 3.5 12 3.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/><path d="M12 5.2v1.6M12 17.2v1.6M5.2 12h1.6M17.2 12h1.6"/><path d="M19.5 7.5a9 9 0 0 1 0 9" stroke-width="3"/></symbol>
+  <symbol id="i-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><path d="M12 3v4.8M12 16.2V21M3 12h4.8M16.2 12H21M5.6 5.6l3.4 3.4M15 15l3.4 3.4M18.4 5.6 15 9M9 15l-3.4 3.4"/></symbol>
+  <symbol id="i-diag" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M6.5 11h2.5l1.8-3 2.4 6 1.8-3h2.5"/><path d="M9 20.5h6M12 17v3.5"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M4 7l16 10M4 17 20 7"/><path d="M9.5 4.2 12 6l2.5-1.8M9.5 19.8 12 18l2.5 1.8"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/><circle cx="12" cy="12" r="7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M8.5 12.2 11 14.7l4.6-4.9"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3.5v-4.5L5.5 7h13l2 5.5V17H19"/><path d="M3.5 12.5h17"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5A7 7 0 1 0 17.5 17.5"/><path d="M4 10.5h9M4 13.5h9"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.2 3.5h3.6l1.8 4.6-2.3 1.4a11.5 11.5 0 0 0 6.2 6.2l1.4-2.3 4.6 1.8v3.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.2 5.6a2 2 0 0 1 2-2.1z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.4a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+</svg>
+
+<div class="demo-ribbon"><span class="dot"></span>Site de démonstration · entreprise fictive. Réalisé par <a href="https://siteparmathieu.com" target="_blank" rel="noopener">Site par Mathieu</a> · <a href="../">Voir d'autres exemples</a></div>
+
+<header class="header" data-header>
+  <div class="wrap header__in">
+    <a href="#top" class="logo" aria-label="Garage Lemaire, accueil">
+      <span class="logo__mark"><svg class="ic"><use href="#i-wrench"/></svg></span>
+      <span class="logo__name">Garage Lemaire<small>Mécanique toutes marques</small></span>
+    </a>
+    <nav class="nav" data-menu aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#atelier">L'atelier</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header__cta">
+      <a class="header__tel" href="tel:+33199003142"><svg class="ic"><use href="#i-phone"/></svg>01 99 00 31 42</a>
+      <a class="btn btn--accent" href="#contact">Prendre RDV</a>
+      <button class="burger" type="button" data-menu-toggle aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero__bg" role="img" aria-label="Mécanicien travaillant sous le capot d'une voiture"></div>
+    <div class="wrap">
+      <div class="hero__in">
+        <span class="eyebrow" data-reveal>Garage indépendant à Pontoise depuis 2009</span>
+        <h1 class="h-cond" data-reveal style="--d:.08s">Votre voiture entre de <em>bonnes mains.</em></h1>
+        <p class="lead" data-reveal style="--d:.16s">Entretien, freinage, pneus et diagnostic, toutes marques. Un devis clair avant chaque intervention et des tarifs jusqu'à 30&nbsp;% moins chers qu'en concession.</p>
+        <div class="hero__btns" data-reveal style="--d:.24s">
+          <a class="btn btn--accent" href="#contact"><svg class="ic"><use href="#i-cal"/></svg>Prendre rendez-vous</a>
+          <a class="btn btn--ghost" href="tel:+33199003142"><svg class="ic"><use href="#i-phone"/></svg>01 99 00 31 42</a>
+        </div>
+        <div class="hero__proof" data-reveal style="--d:.32s">
+          <div><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span> 4,9/5 · 186 avis</div>
+          <div><svg class="ic"><use href="#i-clock"/></svg>Rendez-vous sous 48&nbsp;h</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap trust">
+    <div class="trust__grid" data-reveal>
+      <div class="trust__item"><svg class="ic"><use href="#i-euro"/></svg><div><strong>Devis gratuit</strong><span>Validé par vous avant toute intervention</span></div></div>
+      <div class="trust__item"><svg class="ic"><use href="#i-shield"/></svg><div><strong>Garantie préservée</strong><span>Entretien constructeur respecté, même sous garantie</span></div></div>
+      <div class="trust__item"><svg class="ic"><use href="#i-car"/></svg><div><strong>Véhicule de prêt</strong><span>Sur réservation, pour ne jamais rester à pied</span></div></div>
+      <div class="trust__item"><svg class="ic"><use href="#i-check"/></svg><div><strong>Pièces de qualité</strong><span>D'origine ou équivalentes, garanties 1 an</span></div></div>
+    </div>
+  </div>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section__head">
+        <div><span class="eyebrow">Nos services</span><h2 class="h-cond">Tout pour votre véhicule,<br>au même endroit.</h2></div>
+        <p>Citadine, SUV, utilitaire, hybride : nos mécaniciens sont équipés pour toutes les marques et tous les modèles récents.</p>
+      </div>
+      <div class="services">
+        <article class="service" data-reveal><span class="service__num">01</span><div class="service__icon"><svg class="ic"><use href="#i-oil"/></svg></div><h3>Entretien &amp; vidange</h3><p>Révision selon le carnet constructeur, vidange, filtres et remise à zéro de l'indicateur.</p><div class="service__price">à partir de <b>89&nbsp;€</b></div></article>
+        <article class="service" data-reveal style="--d:.06s"><span class="service__num">02</span><div class="service__icon"><svg class="ic"><use href="#i-brake"/></svg></div><h3>Freinage</h3><p>Plaquettes, disques, liquide de frein : contrôle gratuit et remplacement dans la journée.</p><div class="service__price">à partir de <b>119&nbsp;€</b></div></article>
+        <article class="service" data-reveal style="--d:.12s"><span class="service__num">03</span><div class="service__icon"><svg class="ic"><use href="#i-tire"/></svg></div><h3>Pneumatiques</h3><p>Vente, montage, équilibrage et parallélisme. Pneus été, hiver et 4 saisons.</p><div class="service__price">montage dès <b>15&nbsp;€</b>/pneu</div></article>
+        <article class="service" data-reveal><span class="service__num">04</span><div class="service__icon"><svg class="ic"><use href="#i-diag"/></svg></div><h3>Diagnostic</h3><p>Voyant allumé ? Lecture électronique des défauts et explication claire de la panne.</p><div class="service__price">forfait <b>49&nbsp;€</b></div></article>
+        <article class="service" data-reveal style="--d:.06s"><span class="service__num">05</span><div class="service__icon"><svg class="ic"><use href="#i-snow"/></svg></div><h3>Climatisation</h3><p>Recharge, détection de fuite et désinfection du circuit pour un air sain toute l'année.</p><div class="service__price">recharge dès <b>69&nbsp;€</b></div></article>
+        <article class="service" data-reveal style="--d:.12s"><span class="service__num">06</span><div class="service__icon"><svg class="ic"><use href="#i-gear"/></svg></div><h3>Distribution &amp; embrayage</h3><p>Kit de distribution, courroie d'accessoires, embrayage et volant moteur.</p><div class="service__price">sur <b>devis</b></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" id="tarifs">
+    <div class="wrap">
+      <div class="section__head">
+        <div><span class="eyebrow">Tarifs transparents</span><h2 class="h-cond">Le prix annoncé<br>est le prix payé.</h2></div>
+        <p>Nos forfaits les plus demandés, main-d'œuvre comprise. Pas de mauvaise surprise : rien n'est fait sans votre accord.</p>
+      </div>
+      <div class="pricing">
+        <div data-reveal>
+          <div class="price-list">
+            <div class="price-row"><div><strong>Vidange + filtre à huile</strong><small>Huile constructeur, jusqu'à 5 litres</small></div><div class="p"><span>dès</span>89&nbsp;€</div></div>
+            <div class="price-row"><div><strong>Révision constructeur complète</strong><small>Filtres, niveaux, contrôle 40 points</small></div><div class="p"><span>dès</span>169&nbsp;€</div></div>
+            <div class="price-row"><div><strong>Plaquettes de frein avant</strong><small>Pièces et main-d'œuvre incluses</small></div><div class="p"><span>dès</span>119&nbsp;€</div></div>
+            <div class="price-row"><div><strong>Recharge climatisation</strong><small>Contrôle d'étanchéité inclus</small></div><div class="p"><span>dès</span>69&nbsp;€</div></div>
+            <div class="price-row"><div><strong>Diagnostic électronique</strong><small>Déduit de la facture si réparation</small></div><div class="p"><span>forfait</span>49&nbsp;€</div></div>
+            <div class="price-row"><div><strong>Pré-contrôle technique</strong><small>On vérifie tout avant le passage officiel</small></div><div class="p free"><span>avec une révision</span>Offert</div></div>
+          </div>
+          <p class="price-note">Prix TTC indicatifs pour une citadine essence ou diesel. Devis précis et gratuit selon votre véhicule.</p>
+        </div>
+        <aside class="promo" data-reveal style="--d:.1s">
+          <span class="eyebrow">Offre du moment</span>
+          <h3 class="h-cond">Contrôle hiver gratuit</h3>
+          <p>Avant les grands froids, on vérifie gratuitement les points essentiels de votre voiture.</p>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Batterie et démarreur</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Pneus, freins et éclairage</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Liquide de refroidissement et essuie-glaces</li>
+          </ul>
+          <a class="btn btn--accent" href="#contact">J'en profite</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="atelier">
+    <div class="wrap about">
+      <div class="about__media" data-reveal>
+        <img src="https://images.pexels.com/photos/8985713/pexels-photo-8985713.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mécanicien du garage en tenue de travail" loading="lazy" width="900" height="1125">
+        <div class="about__tag">15 ans<small>d'expérience</small></div>
+      </div>
+      <div data-reveal style="--d:.1s">
+        <span class="eyebrow">L'atelier</span>
+        <h2 class="h-cond">Un garage de quartier, l'équipement d'une concession.</h2>
+        <p>Depuis 2009, le Garage Lemaire entretient les voitures des familles et des artisans de Pontoise, Cergy et Osny. Notre équipe de quatre mécaniciens travaille avec des outils de diagnostic à jour pour toutes les marques.</p>
+        <p>Notre règle est simple : on vous explique ce qu'on a trouvé, photos à l'appui, et on ne remplace que ce qui doit l'être.</p>
+        <div class="about__sign">Thomas Lemaire, fondateur</div>
+        <div class="stats">
+          <div class="stat"><b>12 000+</b><span>véhicules entretenus</span></div>
+          <div class="stat"><b>4</b><span>mécaniciens qualifiés</span></div>
+          <div class="stat"><b>48 h</b><span>pour un rendez-vous</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:80px">
+      <div class="gallery" data-reveal>
+        <figure><img src="https://images.pexels.com/photos/4489776/pexels-photo-4489776.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Deux mécaniciens au travail dans l'atelier" loading="lazy"><figcaption>Notre atelier de 400 m²</figcaption></figure>
+        <figure><img src="https://images.pexels.com/photos/8478259/pexels-photo-8478259.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Entretien d'un moteur" loading="lazy"><figcaption>Révision moteur</figcaption></figure>
+        <figure><img src="https://images.pexels.com/photos/6870316/pexels-photo-6870316.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Montage d'un pneu" loading="lazy"><figcaption>Pneus</figcaption></figure>
+        <figure><img src="https://images.pexels.com/photos/3807449/pexels-photo-3807449.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Contrôle de la pression des pneus" loading="lazy"><figcaption>Contrôle sécurité</figcaption></figure>
+        <figure><img src="https://images.pexels.com/photos/279949/pexels-photo-279949.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Mécanicien sous un véhicule" loading="lazy"><figcaption>Diagnostic</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section__head">
+        <div><span class="eyebrow">Comment ça marche</span><h2 class="h-cond">Simple comme<br>un coup de fil.</h2></div>
+      </div>
+      <div class="steps">
+        <div class="step" data-reveal><h3>Vous réservez</h3><p>En ligne en 1 minute ou par téléphone. Créneau sous 48&nbsp;h, dépôt dès 8&nbsp;h.</p></div>
+        <div class="step" data-reveal style="--d:.08s"><h3>On diagnostique</h3><p>On vous appelle avec un devis détaillé. Rien n'est fait sans votre feu vert.</p></div>
+        <div class="step" data-reveal style="--d:.16s"><h3>Vous repartez</h3><p>Voiture prête le jour même dans la plupart des cas, facture claire et carnet tamponné.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" id="avis">
+    <div class="wrap">
+      <div class="section__head">
+        <div><span class="eyebrow">Avis clients</span><h2 class="h-cond">Ils nous confient<br>leur voiture.</h2></div>
+        <div class="rating-box"><b>4,9</b><div><span class="stars" style="color:#f5a400"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><small>186 avis Google</small></div></div>
+      </div>
+      <div class="reviews">
+        <article class="review" data-reveal><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p>« Devis respecté à l'euro près et voiture prête le soir même. Thomas a pris le temps de m'expliquer ce qui n'allait pas. Enfin un garage honnête&nbsp;! »</p><div class="review__who"><span class="avatar" style="background:#c2410c">S</span><div><b>Sophie M.</b><small>Clio IV · révision</small></div></div></article>
+        <article class="review" data-reveal style="--d:.08s"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p>« Presque 400&nbsp;€ de moins que le devis de la concession pour la distribution. Travail propre, je recommande les yeux fermés. »</p><div class="review__who"><span class="avatar" style="background:#1d4ed8">K</span><div><b>Karim B.</b><small>Peugeot 3008 · distribution</small></div></div></article>
+        <article class="review" data-reveal style="--d:.16s"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p>« J'ai réservé en ligne le dimanche soir, rendez-vous le mardi matin. Super accueil et en plus ils m'ont prêté un véhicule. »</p><div class="review__who"><span class="avatar" style="background:#047857">J</span><div><b>Julien D.</b><small>Utilitaire · freinage</small></div></div></article>
+      </div>
+      <p class="fict">Avis fictifs, rédigés pour ce site de démonstration.</p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap contact">
+      <form class="form" data-reveal data-demo="booking">
+        <span class="eyebrow">Rendez-vous</span>
+        <h3 class="h-cond">Réservez votre créneau</h3>
+        <p>Réponse sous 2&nbsp;h ouvrées pour confirmer le rendez-vous et le devis.</p>
+        <div class="fields">
+          <div class="field"><label for="g-nom">Nom</label><input id="g-nom" name="nom" placeholder="Votre nom" required autocomplete="name"></div>
+          <div class="field"><label for="g-tel">Téléphone</label><input id="g-tel" name="tel" type="tel" placeholder="06 00 00 00 00" required autocomplete="tel"></div>
+          <div class="field"><label for="g-vehicule">Véhicule</label><input id="g-vehicule" name="vehicule" placeholder="Ex. : Renault Clio 2019"></div>
+          <div class="field"><label for="g-presta">Prestation</label>
+            <select id="g-presta" name="presta" required>
+              <option value="">Choisir…</option>
+              <option>Entretien / vidange</option>
+              <option>Freinage</option>
+              <option>Pneus</option>
+              <option>Diagnostic (voyant allumé)</option>
+              <option>Climatisation</option>
+              <option>Autre / je ne sais pas</option>
+            </select>
+          </div>
+          <div class="field field--full"><label for="g-date">Date souhaitée</label><input id="g-date" name="date" type="date"></div>
+          <div class="field field--full"><label for="g-msg">Message</label><textarea id="g-msg" name="message" placeholder="Décrivez le problème si besoin (bruit, voyant, kilométrage…)"></textarea></div>
+        </div>
+        <button class="btn btn--accent" type="submit">Envoyer ma demande</button>
+        <p class="form__small">Vos informations servent uniquement à vous recontacter.</p>
+      </form>
+      <div class="info" data-reveal style="--d:.1s">
+        <div class="info__card">
+          <h4><svg class="ic"><use href="#i-phone"/></svg>Appelez-nous</h4>
+          <a class="big-tel" href="tel:+33199003142">01 99 00 31 42</a>
+        </div>
+        <div class="info__card">
+          <h4><svg class="ic"><use href="#i-clock"/></svg>Horaires</h4>
+          <table class="hours" data-hours>
+            <tr data-day="1"><td>Lundi</td><td>8h – 12h · 13h30 – 18h30</td></tr>
+            <tr data-day="2"><td>Mardi</td><td>8h – 12h · 13h30 – 18h30</td></tr>
+            <tr data-day="3"><td>Mercredi</td><td>8h – 12h · 13h30 – 18h30</td></tr>
+            <tr data-day="4"><td>Jeudi</td><td>8h – 12h · 13h30 – 18h30</td></tr>
+            <tr data-day="5"><td>Vendredi</td><td>8h – 12h · 13h30 – 18h30</td></tr>
+            <tr data-day="6"><td>Samedi</td><td>8h30 – 12h30</td></tr>
+            <tr data-day="0"><td>Dimanche</td><td>Fermé</td></tr>
+          </table>
+        </div>
+        <div class="info__card" style="padding-bottom:18px">
+          <h4><svg class="ic"><use href="#i-pin"/></svg>Pontoise (95300)</h4>
+          <div class="map"><iframe title="Carte de Pontoise" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Pontoise%2095300&z=13&output=embed"></iframe></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a href="#top" class="logo" style="margin-bottom:16px"><span class="logo__mark"><svg class="ic"><use href="#i-wrench"/></svg></span><span class="logo__name">Garage Lemaire<small>Mécanique toutes marques</small></span></a>
+        <p style="max-width:340px;margin:16px 0 0">Entretien et réparation automobile à Pontoise, Cergy, Osny et dans tout le Vexin.</p>
+      </div>
+      <div><h5>Services</h5><ul><li><a href="#services">Entretien &amp; vidange</a></li><li><a href="#services">Freinage</a></li><li><a href="#services">Pneumatiques</a></li><li><a href="#services">Diagnostic</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="tel:+33199003142">01 99 00 31 42</a></li><li><a href="#contact">Prendre rendez-vous</a></li><li>Lun – Ven 8h – 18h30</li><li>Samedi 8h30 – 12h30</li></ul></div>
+    </div>
+    <div class="footer__bottom"><span>© <span data-year>2026</span> Garage Lemaire · Entreprise fictive</span><span>Site de démonstration réalisé par <a href="https://siteparmathieu.com" target="_blank" rel="noopener" style="color:#fff;font-weight:600">Site par Mathieu</a> · Photos Pexels</span></div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn--ghost" href="tel:+33199003142"><svg class="ic"><use href="#i-phone"/></svg>Appeler</a>
+  <a class="btn btn--accent" href="#contact"><svg class="ic"><use href="#i-cal"/></svg>Rendez-vous</a>
+</div>
+
+<script src="../assets/demo.js"></script>
+<script>
+  /* Met en avant le jour actuel dans les horaires */
+  (function () {
+    var d = new Date().getDay();
+    var row = document.querySelector('[data-hours] tr[data-day="' + d + '"]');
+    if (row) row.classList.add('today');
+  })();
+</script>
+</body>
+</html>
