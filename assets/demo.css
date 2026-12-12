@@ -47,10 +47,10 @@
   background: rgba(12, 10, 18, .55);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  opacity: 0; pointer-events: none;
-  transition: opacity .25s ease;
+  opacity: 0; pointer-events: none; visibility: hidden;
+  transition: opacity .25s ease, visibility 0s linear .25s;
 }
-.demo-modal.is-open { opacity: 1; pointer-events: auto; }
+.demo-modal.is-open { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity .25s ease, visibility 0s; }
 .demo-modal__card {
   width: min(440px, 100%);
   background: #fff;

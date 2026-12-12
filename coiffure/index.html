@@ -513,6 +513,7 @@
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'day'; b.setAttribute('aria-pressed', 'false');
       b.innerHTML = DOW[day.getDay()] + '<b>' + day.getDate() + '</b>' + MONTHS[day.getMonth()];
+      b.setAttribute('aria-label', day.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
       b.addEventListener('click', function () { pickDay(i, b); });
       daysEl.appendChild(b);
     });
